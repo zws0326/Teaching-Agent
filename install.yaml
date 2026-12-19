@@ -1,12 +1,12 @@
 # Agent-readable Windows deployment plan. See AGENTS.md for verification.
 product: Teaching Agent
-release: v4.2.1
+release: v4.2.2
 repository: https://github.com/personoj/Teaching-Agent
 platform: windows-x64
 distribution:
   preferred: standalone
-  archive: https://github.com/personoj/Teaching-Agent/releases/download/v4.2.1/Teaching-Agent.exe
-  checksum: https://github.com/personoj/Teaching-Agent/releases/download/v4.2.1/SHA256SUMS.txt
+  archive: https://github.com/personoj/Teaching-Agent/releases/download/v4.2.2/Teaching-Agent.exe
+  checksum: https://github.com/personoj/Teaching-Agent/releases/download/v4.2.2/SHA256SUMS.txt
   executable: Teaching-Agent.exe
   runtime: embedded
   administrator: false

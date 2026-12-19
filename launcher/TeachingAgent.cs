@@ -17,8 +17,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Teaching Agent")]
 [assembly: AssemblyDescription("Teaching Agent 本地教学课堂")]
 [assembly: AssemblyProduct("Teaching Agent")]
-[assembly: AssemblyVersion("4.2.1.0")]
-[assembly: AssemblyFileVersion("4.2.1.0")]
+[assembly: AssemblyVersion("4.2.2.0")]
+[assembly: AssemblyFileVersion("4.2.2.0")]
 
 internal sealed class AgentService : IDisposable
 {
@@ -209,21 +209,22 @@ internal sealed class TeachingAgent : Form
 
     TeachingAgent(EventWaitHandle request)
     {
+        AutoScaleMode = AutoScaleMode.None;
         Text = tray.Text = Title;
         Icon = tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         ControlBox = ShowInTaskbar = false;
         BackColor = Color.FromArgb(252, 251, 248);
-        ClientSize = new Size(320, 96);
+        ClientSize = UiMetrics.Box(320, 96);
         Controls.Add(new Label {
             Text = "正在打开课堂…", ForeColor = Color.FromArgb(23, 52, 116),
-            Font = new Font("Microsoft YaHei UI", 13), AutoSize = true, Location = new Point(76, 24)
+            Font = new Font("Microsoft YaHei UI", 13), AutoSize = true, Location = UiMetrics.At(76, 24)
         });
-        Controls.Add(new PictureBox { Image = Icon.ToBitmap(), Location = new Point(28, 21),
-            Size = new Size(32, 32), SizeMode = PictureBoxSizeMode.Zoom });
+        Controls.Add(new PictureBox { Image = Icon.ToBitmap(), Location = UiMetrics.At(28, 21),
+            Size = UiMetrics.Box(32, 32), SizeMode = PictureBoxSizeMode.Zoom });
         Controls.Add(new ProgressBar { Style = ProgressBarStyle.Marquee, MarqueeAnimationSpeed = 24,
-            Location = new Point(28, 65), Size = new Size(264, 5) });
+            Location = UiMetrics.At(28, 65), Size = UiMetrics.Box(264, 5) });
         var menu = new ContextMenuStrip();
         menu.Items.Add("打开课堂", null, (s,e) => Open(Lesson));
         menu.Items.Add("自由课堂", null, (s,e) => Open("?page=classroom"));

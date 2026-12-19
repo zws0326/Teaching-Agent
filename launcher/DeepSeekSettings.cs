@@ -5,6 +5,20 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
 
+// Windows scales point fonts for a DPI-aware process. Match all design
+// distances to that same system DPI before WinForms creates any controls.
+internal static class UiMetrics
+{
+    static readonly float factor = ReadScale();
+    static float ReadScale()
+    {
+        using (Graphics display = Graphics.FromHwnd(IntPtr.Zero)) return display.DpiX / 96F;
+    }
+    public static int Px(int n) { return (int)Math.Round(n * factor); }
+    public static Point At(int x, int y) { return new Point(Px(x), Px(y)); }
+    public static Size Box(int w, int h) { return new Size(Px(w), Px(h)); }
+}
+
 internal static class KeyStore
 {
     public static readonly string Root = Path.Combine(
@@ -62,28 +76,27 @@ internal sealed class DeepSeekSettings : Form
     {
         Text = "Teaching Agent";
         Icon = Icon.ExtractAssociatedIcon(typeof(DeepSeekSettings).Assembly.Location);
-        AutoScaleDimensions = new SizeF(96, 96);
-        AutoScaleMode = AutoScaleMode.Dpi;
+        AutoScaleMode = AutoScaleMode.None;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font("Microsoft YaHei UI", 10F, FontStyle.Regular, GraphicsUnit.Point);
         BackColor = Color.White;
         ForeColor = ink;
-        ClientSize = new Size(462, 245);
+        ClientSize = UiMetrics.Box(462, 245);
         var title = new Label {Text = "DeepSeek API Key", AutoSize = true,
-            Font = new Font(Font.FontFamily, 15F, FontStyle.Bold), Location = new Point(61, 25)};
+            Font = new Font(Font.FontFamily, 15F, FontStyle.Bold), Location = UiMetrics.At(61, 25)};
         var logo = new PictureBox {Image = Icon.ToBitmap(), SizeMode = PictureBoxSizeMode.Zoom,
-            Location = new Point(26, 26), Size = new Size(29, 29)};
+            Location = UiMetrics.At(26, 26), Size = UiMetrics.Box(29, 29)};
         help = KeyStore.Configured ? "已保存。粘贴新密钥即可更换，原有对话会保留。" :
-            "粘贴一次即可，密钥会加密保存在当前 Windows 账户下。";
+            "密钥仅在当前 Windows 账户下加密保存。";
         hint = new Label {Text = help, AutoSize = false, ForeColor = muted,
-            Location = new Point(24, 68), Size = new Size(421, 29)};
-        var border = new Panel {Left = 26, Top = 105, Width = 410, Height = 44, BackColor = blue};
+            Location = UiMetrics.At(24, 68), Size = UiMetrics.Box(421, 29)};
+        var border = new Panel {Location = UiMetrics.At(26, 105), Size = UiMetrics.Box(410, 44), BackColor = blue};
         var inner = new Panel {BackColor = Color.FromArgb(248, 250, 255), Dock = DockStyle.Fill};
         border.Padding = new Padding(1);
         border.Controls.Add(inner);
-        field = new TextBox {Left = 12, Top = 10, Width = 384, BorderStyle = BorderStyle.None,
+        field = new TextBox {Location = UiMetrics.At(12, 10), Width = UiMetrics.Px(384), BorderStyle = BorderStyle.None,
             BackColor = inner.BackColor, ForeColor = ink, UseSystemPasswordChar = true, TabIndex = 0,
             Font = new Font("Segoe UI", 11F)};
         inner.Controls.Add(field);
@@ -101,7 +114,7 @@ internal sealed class DeepSeekSettings : Form
     }
     Button ButtonFor(string label, int x, bool primary)
     {
-        var button = new Button {Text = label, Location = new Point(x, 177), Size = new Size(94, 40),
+        var button = new Button {Text = label, Location = UiMetrics.At(x, 177), Size = UiMetrics.Box(94, 40),
             FlatStyle = FlatStyle.Flat, BackColor = primary ? blue : Color.White,
             ForeColor = primary ? Color.White : muted, Cursor = Cursors.Hand};
         button.FlatAppearance.BorderSize = primary ? 0 : 1;

@@ -1,0 +1,3 @@
+.ink-picture{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ink-picture .etch{color:inherit}
+.ink-picture .drafting-nib{filter:drop-shadow(-1px 3px 2px #1b315342)}

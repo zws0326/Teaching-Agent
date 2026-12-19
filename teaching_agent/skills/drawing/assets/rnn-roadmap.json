@@ -1,0 +1,23 @@
+{
+  "id": "rnn-roadmap",
+  "title": "RNN · 序列预测技术路线",
+  "guide": "以时间序列预测为例，按时间切分数据，归一化参数在训练集上拟合。把历史窗口编码为状态，用读出头预测未来。采用滚动验证，关注时序泄漏。",
+  "diagram": {
+    "nodes": [
+      {"id":"task","label":"设定预测期","color":"blue","x":2,"y":0},
+      {"id":"split","label":"按时间切分","color":"blue","x":50,"y":0},
+      {"id":"window","label":"构造窗口","color":"green","x":98,"y":0},
+      {"id":"cell","label":"循环编码","color":"green","x":98,"y":99},
+      {"id":"predict","label":"读出预测","color":"purple","x":50,"y":99},
+      {"id":"eval","label":"滚动验证","color":"orange","x":2,"y":99}
+    ],
+    "edges": [
+      {"id":"task-split","from":"task","to":"split"},
+      {"id":"split-window","from":"split","to":"window"},
+      {"id":"window-cell","from":"window","to":"cell"},
+      {"id":"cell-predict","from":"cell","to":"predict"},
+      {"id":"predict-eval","from":"predict","to":"eval"},
+      {"id":"cell-cell","from":"cell","to":"cell","label":"状态","color":"green"}
+    ]
+  }
+}

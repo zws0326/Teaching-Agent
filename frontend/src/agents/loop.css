@@ -1,0 +1,91 @@
+.agent-loop{
+  --inward:var(--good);
+  --inner:var(--good-wash);
+  display:grid;
+  grid-template-columns:28% 38% 28%;
+  grid-template-rows:2.55em 5.15em 7.75em 5.15em 1.5em;
+  column-gap:3%;
+  position:relative;
+  align-items:center;
+  justify-items:center;
+}
+.agent-loop.failure{--inward:var(--warm);--inner:var(--warm-wash)}
+.system-edge,.outside-edge{
+  position:absolute;top:1.07em;bottom:0;left:0;right:30%;
+  border-radius:18px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--wash) 66%,transparent),transparent 83%);
+  border:1px solid color-mix(in srgb,var(--rule),var(--accent2) 52%);z-index:-2;
+}
+.outside-edge{left:74%;right:0;background:linear-gradient(150deg,transparent,var(--inner));border-color:color-mix(in srgb,var(--rule),var(--inward) 27%);border-style:dashed}
+.system-edge span,.outside-edge span{display:block;position:absolute;top:0;left:50%;background:var(--paper);color:var(--accent);font:620 1.08em/1.25 var(--digits);padding:0 15px;transform:translate(-50%,-55%);border-radius:4px;white-space:nowrap}
+.outside-edge span{font:550 .95em/1.3 var(--ui);color:var(--inward)}
+.actor,.agent-loop .node,.agent-loop .harness{display:flex;align-items:center;justify-content:center;gap:10px}
+.actor{grid-row:3;grid-column:1;flex-direction:column;position:relative;gap:0}
+.actor i{position:absolute;top:-3px;width:2px;height:2px}
+.actor i:last-child{bottom:-3px;top:auto}
+.actor-core{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.6em 1.32em;border-radius:12px;gap:.28em}
+.actor-core span,.agent-loop small{font:450 .89em/1.5 var(--ui);color:var(--dim)}
+.agent-loop strong{font-size:1.08em;line-height:1.4;font-weight:610;color:var(--ink)}
+.agent-loop button[data-ink] strong,.agent-loop button[data-ink] small,.agent-loop button[data-ink] span{color:inherit}
+.agent-loop .plate-icon{display:block;width:4em;color:var(--accent);aspect-ratio:1}
+.agent-loop .node .plate-icon{width:2.55em}
+.actor.service{grid-column:3;color:var(--inward)}
+.actor.service .plate-icon{color:var(--inward)}
+.agent-loop .context,.agent-loop .harness,.agent-loop .interface{grid-column:2}
+.agent-loop .node{padding:.63em 1.2em;gap:12px;width:86%;border:1px solid var(--rule);border-radius:10px;background:var(--surface);text-align:left;transition:background .2s,border-color .2s}
+.agent-loop .node span{display:flex;flex-direction:column;gap:4px}
+.agent-loop .node strong{font-size:1.02em}
+.agent-loop .context{grid-row:2}.agent-loop .interface{grid-row:4}
+.agent-loop .harness{grid-row:3;flex-direction:column;gap:4px;padding:13px 19px;border-radius:10px}
+.agent-loop .harness strong{font:630 1.45em/1.15 var(--display);letter-spacing:-.01em}
+.agent-loop .context.receives,.agent-loop .receiving .actor-core{background:var(--inner);border-color:var(--inward)}
+.agent-loop .interface.dispatching{border-color:var(--accent2);background:var(--wash)}
+.agent-loop .node[data-ink]{background:var(--hint)}
+.agent-loop .path-end{display:flex;align-items:center;font-size:.925em;gap:4px;padding:.44em .72em;border-radius:22px;white-space:nowrap;color:var(--dim);min-height:2.55em}
+.agent-loop .path-end:hover{background:var(--wash)}
+.agent-loop .request,.agent-loop .query{grid-row:4;color:var(--accent)}
+.agent-loop .observation,.agent-loop .next{grid-row:2;color:var(--inward)}
+.agent-loop .next,.agent-loop .request{grid-column:1}
+.agent-loop .query,.agent-loop .observation{grid-column:3}
+.agent-loop .path-end.inward,.agent-loop .path-end.outward{background:var(--accent);color:var(--paper)}
+.agent-loop .path-end.inward{background:var(--inward);box-shadow:none}
+.agent-loop .actor-core[data-ink]{background:var(--hint);box-shadow:0 0 0 1.5px var(--accent)}
+.agent-loop .context[data-ink],.agent-loop .path-end.inward[data-ink]{background:var(--inner);color:var(--inward);box-shadow:0 0 0 1.5px var(--inward)}
+.micro-test{font-family:var(--ui);font-size:.97em;margin-top:13px;line-height:1.78}
+.experiment-toggle{display:flex;align-items:center;gap:7px;color:var(--accent);padding:8px 1px}
+.test-body{padding:15px 19px;border-radius:10px;background:var(--wash);margin:10px 0;animation:rise .18s}
+.test-options{margin:12px 0 5px;display:flex;flex-wrap:wrap;gap:9px}
+.test-options button{font-weight:470;font-size:.97em;min-height:41px;padding:8px 15px;border-radius:9px;background:var(--surface);border:1px solid var(--rule)}
+.test-options button[aria-pressed=true],.test-options button:hover{color:var(--accent);border-color:var(--accent)}
+.test-options button[aria-pressed=true]{background:var(--hint)}
+.feedback{color:var(--warm);margin:13px 0 4px;animation:rise .18s}
+.feedback.correct{color:var(--good)}
+.feedback svg{vertical-align:middle}
+@container plate (max-width:675px){
+  .agent-loop{grid-template-columns:27% 38% 29%;grid-template-rows:2em 6em 8em 6em 1.1em}
+  .agent-loop .node{padding:.65em .38em;gap:5px}
+  .agent-loop .plate-icon{width:3.3em}.agent-loop .node .plate-icon{display:none}
+  .agent-loop .harness{padding:10px 5px}.agent-loop .harness strong{font-size:1.32em}
+  .actor-core{padding:8px 6px}.agent-loop .path-end{font-size:.9em;padding:4px;gap:0}
+  .agent-loop strong{font-size:1.03em}
+  .actor-core span,.agent-loop small{font-size:.88em}
+}
+@container plate (max-width:470px){
+  .agent-loop{grid-template-columns:26% 36% 30%;column-gap:4%;grid-template-rows:2.2em 5.6em 8.2em 5.6em 1.15em}
+  .agent-loop .node{text-align:center;width:96%}
+  .agent-loop .harness strong{font-size:1.17em}.agent-loop .node strong{font-size:.98em}
+  .agent-loop .plate-icon{width:3.02em}
+  .actor-core span{max-width:5.3em;text-wrap:balance}
+  .agent-loop .path-end{font-size:.83em;letter-spacing:-.01em}
+  .agent-loop .path-end .lucide{display:none}
+  .agent-loop small{max-width:6em;text-wrap:balance;font-size:.83em}
+  .actor-core{padding:8px 3px}
+  .agent-loop .system-edge{right:31%}
+  .outside-edge{left:72%}
+  .system-edge span,.outside-edge span{font-size:14px;padding:0 8px}
+  .test-body{padding:14px 13px}
+}
+@container plate (max-width:330px){
+  .agent-loop{font-size:14px}.agent-loop .path-end{font-size:12px}
+  .agent-loop .harness strong{font-size:16px}
+}

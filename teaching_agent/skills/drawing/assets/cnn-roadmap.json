@@ -1,0 +1,23 @@
+{
+  "id": "cnn-roadmap",
+  "title": "CNN · 图像识别技术路线",
+  "guide": "一条可调整的项目路线。按主体划分训练、验证和测试数据，数据增强只用于训练。先看验证误差和误分类样本，确定模型后再做独立测试。",
+  "diagram": {
+    "nodes": [
+      {"id":"task","label":"定义类别","color":"blue","x":2,"y":0},
+      {"id":"data","label":"划分数据","color":"blue","x":50,"y":0},
+      {"id":"model","label":"卷积网络","color":"green","x":98,"y":0},
+      {"id":"train","label":"训练模型","color":"green","x":98,"y":99},
+      {"id":"eval","label":"验证分析","color":"purple","x":50,"y":99},
+      {"id":"test","label":"独立测试","color":"orange","x":2,"y":99}
+    ],
+    "edges": [
+      {"id":"task-data","from":"task","to":"data"},
+      {"id":"data-model","from":"data","to":"model"},
+      {"id":"model-train","from":"model","to":"train"},
+      {"id":"train-eval","from":"train","to":"eval"},
+      {"id":"eval-test","from":"eval","to":"test"},
+      {"id":"eval-model","from":"eval","to":"model","label":"迭代","dashed":true,"color":"purple"}
+    ]
+  }
+}

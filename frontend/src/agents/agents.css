@@ -1,0 +1,17 @@
+.frontispiece{width:100%;height:auto;display:block;overflow:visible;color:var(--accent)}
+.formula-wrap{margin:1.35em 0 1.45em;background:var(--wash);border-radius:9px}
+.formula{display:flex;justify-content:space-evenly;align-items:baseline;gap:5px;padding:.85em .8em .72em;color:var(--accent);text-align:center}
+.formula>em{font:italic 550 1.72em/1 var(--display);letter-spacing:-.015em}
+.formula b{font:400 1.55em/1 var(--display);color:var(--accent2)}
+.formula .operator-pair{display:contents}
+.formula button{display:flex;flex-direction:column;gap:.46em;align-items:center;justify-content:flex-start;padding:.36em .59em .4em;border-radius:8px}
+.formula button:hover,.formula button[aria-expanded=true]{background:var(--surface);box-shadow:0 2px 8px #172e5711}
+.formula button:hover strong,.formula button[aria-expanded=true] strong{color:var(--accent)}
+.formula-example{font:460 .88em/1.8 var(--book);text-align:left;color:var(--text);padding:.87em 0 1.15em;margin-inline:1.5em;border-top:1px solid var(--rule);animation:rise .18s}
+.formula strong{font:650 1.15em/1.3 var(--display);letter-spacing:.02em}
+.formula small{font:450 14px/1.4 var(--ui);color:var(--dim);white-space:nowrap}
+@media(max-width:560px){
+  .formula{padding:22px 5px 18px;margin:1.15em 0;font-size:clamp(13px,3.8vw,17px)}
+  .formula small{font-size:12px}
+  .formula>em{font-size:1.48em}
+}

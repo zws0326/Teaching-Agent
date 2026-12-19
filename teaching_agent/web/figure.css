@@ -1,0 +1,105 @@
+.agent-v2 .ta-line section[data-figure]{
+  width:100%;max-width:100%;margin:5px auto 12px;padding:4px 8px 8px;
+  background:none;box-shadow:none;border:0;isolation:isolate
+}
+.ta-line section[data-figure]::before{display:none}
+.ta-figure{position:relative;min-width:0;max-width:100%;color:var(--ink);--fig-paper:var(--paper)}
+.ta-figure svg:is(.ta-plot,.ta-diagram){
+  display:block;width:100%;height:auto;max-height:max(var(--readable-height,0px),clamp(222px,55cqh,535px));
+  overflow:visible;font-variant-numeric:tabular-nums;stroke-linecap:round;stroke-linejoin:round
+}
+.ta-notes:has(.ta-line+.ta-line) .ta-figure>svg:is(.ta-plot,.ta-diagram){max-height:max(var(--readable-height,0px),clamp(217px,44cqh,470px))}
+.ta-figure svg.ta-diagram[data-dense=true]{max-height:max(var(--readable-height),clamp(245px,calc(100cqh - clamp(176px,25vh,244px)),690px))}
+.agent-v2:has(.ta-answer[data-across]){overflow:visible}
+.ta-figure svg text{text-rendering:geometricPrecision}
+.ta-fig-meta{display:flex;align-items:center;gap:6px 20px;justify-content:center;flex-wrap:wrap;padding:5px 28px 3px;line-height:1.4}
+.ta-fig-meta:empty{display:none}
+.ta-fig-title{
+  font:650 clamp(18px,3.9cqw,29px)/1.38 var(--serif);color:var(--ink);
+  overflow-wrap:anywhere;text-align:center;letter-spacing:.02em
+}
+.ta-legend{display:flex;gap:5px 24px;flex-wrap:wrap;justify-content:center;align-items:center}
+.ta-legend:empty{display:none}
+.ta-fig-meta .ta-clause{min-height:0}
+.ta-fig-title .ta-clause{max-width:100%;margin:auto;white-space:normal}
+.ta-fig-title,.ta-legend,.ta-legend button{max-width:100%}
+.ta-legend .ta-clause{min-width:0;white-space:normal}
+.ta-figure .ta-legend button{
+  display:inline-flex;align-items:center;gap:.4em;min-width:0;
+  font:italic 580 clamp(18px,4.05cqw,27px)/1.32 var(--display);
+  border-radius:9px;padding:2px 6px;overflow-wrap:anywhere
+}
+.ta-legend button i{width:.92em;border-top:3px solid;border-radius:100%;rotate:-7deg}
+.ta-figure .ta-legend button:hover,.ta-figure .ta-legend [data-accented]{background:color-mix(in srgb,currentColor 8%,transparent)}
+.ta-plot{font:500 19px/1.2 Georgia,serif}
+.ta-plot .ta-axis>path,.ta-plot .ta-axis g path{fill:none;stroke:var(--ink);stroke-width:1.9}
+.ta-plot .ta-axis .ta-grid{stroke:color-mix(in srgb,var(--accent) 15%,transparent);stroke-width:1.15}
+.ta-plot .ta-axis text,.ta-scale{fill:var(--ink)}
+.ta-plot .ta-axis-name{font-size:25px;font-style:italic}
+.ta-plot .ta-curve{fill:none;stroke:currentColor;stroke-width:4.2;transition:stroke-width .15s,stroke .2s}
+.ta-figure [data-part]{cursor:pointer}
+.ta-figure [data-part]:is(:hover,[data-accented]) .ta-curve{stroke-width:6}
+.ta-plot .ta-dot text{font:600 21px/1 Georgia,serif;fill:currentColor}
+.ta-plot text,.ta-wire text{paint-order:stroke;stroke:var(--fig-paper);stroke-width:6px}
+.ta-figure .ta-hit{fill:none;stroke:transparent;stroke-width:19;pointer-events:stroke}
+.ta-figure .ta-trace{stroke-dasharray:1;animation:ta-draw .62s cubic-bezier(.35,.06,.32,1) both}
+.ta-plot .ta-curve{animation-duration:.75s}
+.ta-plot .ta-bar{transform-origin:center bottom;transform-box:fill-box;animation:ta-bars .45s ease-out both}
+.ta-plot .ta-dot{transform-box:fill-box;transform-origin:center;animation:ta-arrive .33s ease-out both}
+.ta-vertex{transition:transform .38s cubic-bezier(.2,.85,.25,1)}
+.ta-outline{stroke:currentColor;stroke-width:3;fill:color-mix(in srgb,currentColor 2.5%,var(--fig-paper));transition:fill .2s}
+.ta-vertex[data-shape=ellipse] .ta-outline{fill:var(--fig-paper)}
+.ta-diagram .ta-trace{stroke-dasharray:none;animation:ta-outline-pass var(--duration) cubic-bezier(.3,.08,.27,1) var(--lag) backwards}
+.ta-diagram :is(.ta-node-label,.ta-finish,.ta-relation,.ta-dashed){
+  animation:ta-ink-in .17s calc(var(--lag) + var(--duration)*.57) ease-out backwards
+}
+.ta-diagram .ta-arrow-tip{animation:ta-ink-in .12s calc(var(--lag) + var(--duration)*.86) ease-out backwards}
+.ta-vertex[data-shape=text] .ta-node-label{animation-delay:var(--lag)}
+.ta-matrix text,.ta-measure,.ta-enclosure text,.ta-dense text{font-family:var(--ui);font-weight:560;font-variant-numeric:tabular-nums}
+.ta-measure{letter-spacing:.015em}
+.ta-enclosure text{paint-order:stroke;stroke:var(--fig-paper);stroke-width:9px}
+.ta-enclosure:is(:hover,[data-accented]) rect{fill-opacity:.105;stroke-width:3}
+.ta-dense:is(:hover,[data-accented]) path:not(.ta-hit){opacity:.85;stroke-width:2.4}
+.ta-vertex:is(:hover,[data-accented]) :is(.ta-stack,.ta-neurons,.ta-matrix) .ta-trace{stroke-width:3.7}
+.ta-vertex:is(:hover,[data-accented]) .ta-node-label .ta-hand-label{background:color-mix(in srgb,currentColor 11%,var(--fig-paper));border-radius:7px}
+.ta-diagram [data-part]:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.ta-vertex:is(:hover,[data-accented]) .ta-outline{fill:color-mix(in srgb,currentColor 13%,var(--fig-paper));stroke-width:4}
+.ta-diagram foreignObject{overflow:visible}
+.ta-hand-label{font:500 1em/1.18 var(--signature);color:inherit;user-select:none;pointer-events:none}
+.ta-hand-label .ta-clause{margin:auto;min-height:0;line-height:1.18;user-select:none}
+.ta-relation .ta-hand-label{background:var(--fig-paper);border-radius:12px}
+.ta-vertex[data-shape=ellipse] .ta-hand-label{color:var(--ink)}
+.ta-wire .ta-dashed{stroke-dasharray:9 8}
+.ta-wire:is(:hover,[data-accented])>path:not(.ta-hit){stroke-width:4.6}
+.ta-figure [data-part][data-accented]{filter:drop-shadow(0 0 5px #ffbc358a)}
+.ta-figure [data-part][data-picked]{filter:drop-shadow(0 0 4px #1d63ef70)}
+.ta-figure [data-picked] .ta-outline{stroke-width:4}
+.ta-line section[data-figure] :is(.ta-grip,.ta-unpin,.ta-zoom){
+  opacity:0;position:absolute;top:0;z-index:2;width:29px;height:29px;background:var(--surface);
+  color:var(--dim);border:1px solid var(--edge);border-radius:50%;transition:opacity .18s
+}
+.ta-line section[data-figure] .ta-zoom{right:26px;top:-4px}
+.ta-line section[data-figure]:is(:hover,:focus-within,[data-dragging]) :is(.ta-grip,.ta-unpin,.ta-zoom){opacity:1}
+.ta-large{border:none;background:var(--surface);color:var(--ink);border-radius:18px;
+  width:min(94vw,1440px);padding:clamp(20px,3vw,44px);max-height:94vh;max-width:96vw}
+.ta-large::backdrop{background:#0d24534a;backdrop-filter:blur(5px)}
+.ta-large .ta-close-large{position:absolute;top:13px;right:13px;width:38px;height:38px}
+.ta-figure .ta-large svg:is(.ta-plot,.ta-diagram){max-height:max(calc(var(--readable-height,0px)*1.4),72vh)}
+.ta-figure .ta-large *{animation:none}
+@keyframes ta-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ta-outline-pass{
+  from{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+  68%{fill-opacity:0}
+  to{stroke-dasharray:1;stroke-dashoffset:0;fill-opacity:1}
+}
+@keyframes ta-ink-in{from{opacity:0}to{opacity:1}}
+@keyframes ta-bars{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ta-arrive{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@media(pointer:coarse){.ta-line section[data-figure] :is(.ta-grip,.ta-unpin,.ta-zoom){opacity:.72}}
+@media(max-width:850px){.ta-fig-meta{gap:4px 10px}.ta-legend{gap:5px}.agent-v2 .ta-line section[data-figure]{padding-inline:0}}
+@media(max-width:850px) and (orientation:portrait){
+  .classroom[data-open=true]:has(.ta-diagram[data-dense=true]) .course-leaf{height:34%}
+  .classroom[data-open=true]:has(.ta-diagram[data-dense=true]) .teacher-leaf{top:34%;height:66%}
+  .ta-figure svg.ta-diagram[data-dense=true]{max-height:max(var(--readable-height),clamp(192px,calc(100cqh - 164px),460px))}
+}
+[data-paper=night] .ta-figure svg{filter:brightness(1.38) saturate(.85)}

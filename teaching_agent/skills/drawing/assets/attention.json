@@ -1,0 +1,22 @@
+{
+  "id": "attention",
+  "title": "Attention · 缩放点积注意力",
+  "guide": "Q 与 K 的转置做矩阵乘法，再除以键向量维度的平方根。可在 softmax 前加掩码。每行权重对 V 加权求和，得到相应查询的上下文。",
+  "diagram": {
+    "nodes": [
+      {"id":"q","label":"查询 Q","color":"blue","x":4,"y":0},
+      {"id":"k","label":"键 K","color":"green","x":50,"y":0},
+      {"id":"v","label":"值 V","color":"purple","x":96,"y":0},
+      {"id":"score","label":"QKᵀ / √dₖ","color":"blue","x":16,"y":43},
+      {"id":"weight","label":"Softmax","color":"orange","x":16,"y":96},
+      {"id":"mix","label":"加权求和","color":"purple","x":95,"y":96}
+    ],
+    "edges": [
+      {"id":"q-score","from":"q","to":"score"},
+      {"id":"k-score","from":"k","to":"score"},
+      {"id":"score-weight","from":"score","to":"weight"},
+      {"id":"weight-mix","from":"weight","to":"mix","label":"注意力权重"},
+      {"id":"v-mix","from":"v","to":"mix"}
+    ]
+  }
+}

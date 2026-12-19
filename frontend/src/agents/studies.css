@@ -1,0 +1,25 @@
+.study p{margin:0}
+.study-choice,.search-steps,.study-feedback,.study-switch,.brief-route,.brief-poster{font-family:var(--ui);letter-spacing:0}
+.study-choice{margin-top:15px;padding:15px 18px 17px;background:var(--wash);border-radius:10px;font-size:16px}
+.study-choice .test-options{margin:11px 0 0;font-size:15px;gap:7px}
+.study-choice .feedback{margin-top:12px;font-size:15px}
+.study-feedback button,.study-switch button{color:var(--accent);font-size:15px;font-weight:530;min-height:36px}
+.search-steps{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:15px;line-height:1.55;margin:15px 0}
+.search-steps b{font:530 16px/1 var(--digits);border:1px solid var(--rule);display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;flex:none}
+.search-steps .lucide{color:var(--quiet);margin-left:5px}
+.search-steps [aria-pressed=true]{color:var(--accent)}
+.search-steps [aria-pressed=true] b{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.study-switch{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 15px}
+.study-switch button{padding:7px 13px;color:var(--dim);border-radius:8px;background:var(--soft)}
+.study-switch button[aria-pressed=true]{color:var(--accent);background:var(--hint)}
+.brief-comparison{display:grid;grid-template-columns:36% 1fr;gap:25px;align-items:stretch}
+.brief-poster{background:radial-gradient(ellipse at 65% 30%,#4267a1 0%,#213556 47%,#101d38 84%);border-radius:7px;position:relative;isolation:isolate;display:flex;min-height:223px;flex-direction:column;align-items:center;justify-content:center;gap:11px;color:#fafaff;overflow:hidden}
+.poster-moon{border-radius:50%;position:absolute;width:108px;height:108px;top:13%;left:43%;background:radial-gradient(ellipse at 36% 39%,#304878 50%,#97b9ff 90%);box-shadow:16px -8px 58px #9dbdff63;z-index:-1}
+.brief-poster svg.lucide{stroke-width:1.1;transform:rotate(-17deg);filter:drop-shadow(-6px 6px 2px #08173099)}
+.brief-poster span{font:570 16px/1.6 var(--serif);letter-spacing:.09em}
+.brief-poster .absence{font:420 14px/1.5 var(--ui);padding:4px 10%;border:1px dashed #b8cdf8a3;border-radius:3px;color:#d1dffb}
+.brief-poster small{position:absolute;bottom:6px;right:11px;font-size:12px;opacity:.76}
+.brief-route{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;font-size:15px;line-height:1.7}
+.brief-route b{font-weight:590;color:var(--accent)}
+.brief-route span{color:var(--warm);background:var(--warm-wash);padding:3px 10px;border-radius:5px}
+.brief-route svg{color:var(--quiet)}

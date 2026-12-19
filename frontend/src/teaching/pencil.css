@@ -1,0 +1,10 @@
+.lesson-pencil{
+  position:fixed;left:0;top:-12px;width:83px;height:24px;z-index:21;pointer-events:none;overflow:visible;
+  transform-origin:left center;opacity:0;transition:opacity .09s;filter:drop-shadow(0 3px 2px #142f611f)
+}
+.lesson-pencil[data-down]{opacity:1;will-change:transform;transition-duration:.024s}
+.lesson-pencil:not([data-down]) .wood-case{translate:4px -2px;transition:translate .12s ease-out}
+.lesson-pencil[data-down]~.conductor .pen-position,.cut-motion .lesson-pencil,
+body:has(.page-drawing[data-off]) .lesson-pencil,body:has(.lesson-pencil[data-down]) .conductor .fountain-nib,
+body:has(.board-field[data-reading]) .lesson-pencil{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.lesson-pencil{display:none}}

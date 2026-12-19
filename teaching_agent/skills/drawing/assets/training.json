@@ -1,0 +1,25 @@
+{
+  "id": "training",
+  "title": "深度学习 · 训练与反向传播",
+  "guide": "以小批量监督学习为例。把模型预测与标签比较得到损失；反向传播计算梯度，优化器用梯度更新参数，随后进入下一批。推理阶段只沿前向路径产生预测。",
+  "diagram": {
+    "nodes": [
+      {"id":"data","label":"训练样本","color":"blue","x":0,"y":0},
+      {"id":"model","label":"模型","color":"green","x":50,"y":0},
+      {"id":"pred","label":"预测值","color":"green","x":100,"y":0},
+      {"id":"labels","label":"真实标签","color":"blue","x":100,"y":95},
+      {"id":"loss","label":"计算损失","color":"orange","x":50,"y":95},
+      {"id":"gradient","label":"反向传播","color":"purple","x":0,"y":95},
+      {"id":"update","label":"优化器","color":"purple","x":0,"y":47}
+    ],
+    "edges": [
+      {"id":"data-model","from":"data","to":"model"},
+      {"id":"model-pred","from":"model","to":"pred"},
+      {"id":"pred-loss","from":"pred","to":"loss"},
+      {"id":"labels-loss","from":"labels","to":"loss"},
+      {"id":"loss-gradient","from":"loss","to":"gradient"},
+      {"id":"gradient-update","from":"gradient","to":"update","label":"梯度"},
+      {"id":"update-model","from":"update","to":"model","label":"更新参数","color":"purple","dashed":true}
+    ]
+  }
+}

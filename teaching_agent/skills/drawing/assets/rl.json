@@ -1,0 +1,19 @@
+{
+  "id": "rl",
+  "title": "强化学习 · 智能体与环境",
+  "guide": "智能体依据观测采取动作，环境返回下一步观测和奖励。奖励来自环境，策略更新属于学习过程。单独点选动作或反馈可展开一轮交互。",
+  "diagram": {
+    "nodes": [
+      {"id":"agent","label":"智能体","color":"blue","x":5,"y":12},
+      {"id":"action","label":"动作 aₜ","color":"orange","x":95,"y":12,"shape":"ellipse"},
+      {"id":"env","label":"环境","color":"green","x":95,"y":88},
+      {"id":"feedback","label":"新观测与奖励","color":"purple","x":5,"y":88}
+    ],
+    "edges": [
+      {"id":"agent-action","from":"agent","to":"action","label":"选择"},
+      {"id":"action-env","from":"action","to":"env","label":"执行"},
+      {"id":"env-feedback","from":"env","to":"feedback","label":"返回"},
+      {"id":"feedback-agent","from":"feedback","to":"agent","label":"接收"}
+    ]
+  }
+}

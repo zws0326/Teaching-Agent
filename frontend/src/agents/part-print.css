@@ -1,0 +1,15 @@
+.lesson .part-title:has(.part-print){
+  display:grid;grid-template-columns:auto minmax(0,1fr) 23%;align-items:center;justify-items:start;gap:18px;
+  min-height:150px;margin:4.5em 0 1.8em;padding:18px 0 16px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  position:relative;isolation:isolate;color:var(--folio-blue);letter-spacing:.01em
+}
+.part-title:has(.part-print):before{content:"";position:absolute;left:0;top:-1.5px;height:2px;width:66px;background:var(--accent)}
+.part-title .heading-copy{font:630 1.28em/1.65 var(--display);text-wrap:balance;letter-spacing:.02em}
+.part-title .part-number{position:relative;font:italic 560 3.2em/.95 var(--display);letter-spacing:-.025em;color:var(--accent);padding-top:7px}
+.part-title .part-number:after{content:"";position:absolute;bottom:1px;left:18%;width:96%;height:4px;transform:rotate(-7deg);clip-path:polygon(0 57%,74% 5%,100% 45%,18% 96%);background:var(--stroke)}
+.part-print{display:block;width:100%;overflow:visible;align-self:center;justify-self:end;max-height:126px}
+.part-print .floating-sheet,.part-print .checking-glass,.part-print .print-path{transform-box:fill-box;transform-origin:center;transition:transform .57s cubic-bezier(.23,.77,.22,1)}
+.part-title:hover .floating-sheet{transform:translate(9px,-7px) rotate(6deg)}
+.part-title:hover .checking-glass{transform:translate(-14px,2px) rotate(-5deg)}
+.part-title:hover .print-path{transform:scale(1.04)}

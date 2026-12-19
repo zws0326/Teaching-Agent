@@ -1,0 +1,58 @@
+.ds{
+  display:flex;flex-direction:column;height:100dvh;overflow:auto;
+  background:var(--surface);color:var(--ink);font:450 16px/1.55 var(--ui);--ds-gap:clamp(16px,1.8vw,34px)
+}
+.ds *{box-sizing:border-box}
+.ds :is(button,input,textarea,select){font:inherit;color:inherit}
+.ds button,.ds a,.ds h1,.ds-title{display:flex;align-items:center;gap:8px}
+.ds button,.ds a{cursor:pointer;border:0;border-radius:9px;color:var(--accent);background:none;padding:9px 10px;text-decoration:none}
+.ds button:hover,.ds a:hover,.ds nav button[aria-current=true]{background:var(--wash);color:var(--accent)}
+.ds :is(button,input,textarea,select):focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+.ds header{display:flex;align-items:center;gap:24px;padding:16px var(--ds-gap);border-bottom:1px solid var(--rule)}
+.ds h1{font:700 24px/1.4 var(--serif);margin:0;white-space:nowrap}
+.ds h1 svg,.ds-title svg{color:var(--accent)}
+.ds select{max-width:45vw;background:transparent;border:0;padding:6px 12px 6px 24px;border-left:1px solid var(--rule)}
+.ds header a{margin-left:auto;font-weight:600;border:1px solid var(--accent);padding:7px 19px}
+.ds-body{display:grid;flex:1;min-height:0;grid-template-columns:clamp(235px,20vw,335px) minmax(0,1fr) clamp(292px,24vw,405px)}
+.ds aside,.ds nav{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:var(--ds-gap);overflow:auto;scrollbar-width:thin}
+.ds nav{gap:3px}
+.ds nav button{color:var(--ink);text-align:left;padding:11px;overflow-wrap:anywhere}
+.ds nav button.ds-import{margin:0 0 22px;color:var(--accent)}
+.ds-title{font-weight:650;font-size:18px;margin:0 0 8px}
+.ds-paper{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  padding:var(--ds-gap);min-height:0;min-width:0;overflow:auto;border-inline:1px solid var(--rule);
+  background:radial-gradient(#d7dff1 1px,transparent 1px) 0 0/19px 19px,var(--paper)}
+.ds-paper h2{font:700 clamp(24px,2vw,34px)/1.3 var(--serif);text-align:center;margin:0 0 24px}
+.ds-paper .ta-figure{width:100%;max-width:930px;margin-block:auto;container-type:inline-size}
+.ds .ds-paper .ta-figure svg.ta-diagram{max-height:62vh}
+.ds-caption{color:var(--dim);text-align:center;margin-top:16px;font-size:15px}
+.ds aside label{display:block;font-weight:550}
+.ds input:not([hidden]),.ds textarea{display:block;width:100%;border:1px solid var(--rule);background:var(--surface);
+  margin-top:6px;border-radius:9px;padding:9px 12px;font-weight:400;resize:vertical}
+.ds fieldset{border:1px solid var(--rule);border-radius:12px;padding:15px;min-width:0}
+.ds-parameters{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:12px;font-size:15px}
+.ds .ds-parameters input{padding:6px 8px}
+.ds-colors,.ds-downloads{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ds-colors{margin-top:14px}
+.ds-colors button{padding:0;width:23px;height:23px;border-radius:50%}
+.ds-colors button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+.ds details{font-size:16px;padding:6px 0}
+.ds summary{cursor:pointer;color:var(--dim)}
+.ds .ds-json{font:14px/1.5 Consolas,monospace;min-height:265px}
+.ds button.ds-save{background:var(--accent);color:white;justify-content:center;padding-block:12px;font-weight:560}
+.ds button.ds-save:hover{filter:brightness(1.15)}
+.ds-downloads{justify-content:space-between;gap:4px}
+.ds-downloads button,.ds button.ds-reset{padding:7px 2px;font-size:15px}
+.ds button.ds-reset{color:var(--dim)}
+.ds button:disabled{opacity:.45;cursor:default}
+.ds p{margin:0;font-size:15px;overflow-wrap:anywhere}
+.ds p[role=status]{color:var(--good)}
+.ds p[role=alert]{color:var(--warn)}
+@media(max-width:950px){
+ .ds-body{display:flex;flex-direction:column;min-height:auto}
+ .ds header{gap:6px;padding:12px}.ds h1{font-size:19px}
+ .ds header select{font-size:15px;padding:4px;width:38vw}.ds header a{padding:6px;white-space:nowrap}
+ .ds nav{flex-direction:row;padding:10px;align-items:center;gap:8px}
+ .ds nav>*{white-space:nowrap;flex-shrink:0}.ds nav .ds-title,.ds nav button.ds-import{margin:0}
+ .ds-paper{padding:26px 16px}.ds aside{overflow:visible}.ds-paper h2{font-size:23px}
+}

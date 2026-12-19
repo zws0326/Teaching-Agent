@@ -1,0 +1,17 @@
+.ta-lesson-ink{
+  position:fixed;inset:0;width:100%;height:100%;z-index:42;overflow:visible;
+  pointer-events:none;stroke-linecap:round;stroke-linejoin:round;fill:none;
+}
+.ta-lesson-ink g{transition:opacity .16s}
+.paged .generic-diagram{font-size:clamp(16px,2.5cqw,22px);line-height:1.55}
+.paged .generic-diagram ol{list-style:none;padding:0;counter-reset:beat}
+.paged .generic-diagram li{counter-increment:beat;position:relative;margin:6px 0;
+  padding:.42em .65em .42em 2.75em;line-height:1.5;border-radius:12px}
+.paged .generic-diagram li::before{content:counter(beat,decimal-leading-zero);position:absolute;left:.62em;top:.45em;
+  font:italic 600 1.1em var(--display);color:var(--accent)}
+.paged .generic-diagram li[data-lesson-step]{
+  color:var(--ink);background:var(--wash);border-radius:12px;
+  box-shadow:inset 4px 0 var(--accent)
+}
+.generic-diagram li[data-lesson-step] strong{color:var(--accent)}
+.generic-diagram li{transition:background .24s,box-shadow .24s}

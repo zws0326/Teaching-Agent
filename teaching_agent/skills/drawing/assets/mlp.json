@@ -1,0 +1,19 @@
+{
+  "id": "mlp",
+  "title": "MLP · 全连接神经网络",
+  "guide": "示例有两个隐藏层。沿层间的线追踪一个输入如何影响后续单元，层内为若干单元，线表示权重连接。改变 units 会同步重绘两边的全连接线束。",
+  "diagram": {
+    "layout": "row",
+    "nodes": [
+      {"id":"input","label":"输入层","color":"blue","shape":"layer","units":3},
+      {"id":"hidden1","label":"隐藏层 1","color":"green","shape":"layer","units":5},
+      {"id":"hidden2","label":"隐藏层 2","color":"purple","shape":"layer","units":4},
+      {"id":"output","label":"输出层","color":"orange","shape":"layer","units":2}
+    ],
+    "edges": [
+      {"id":"input-hidden1","from":"input","to":"hidden1","dense":true,"arrow":"none"},
+      {"id":"hidden1-hidden2","from":"hidden1","to":"hidden2","dense":true,"arrow":"none"},
+      {"id":"hidden2-output","from":"hidden2","to":"output","dense":true,"arrow":"none"}
+    ]
+  }
+}

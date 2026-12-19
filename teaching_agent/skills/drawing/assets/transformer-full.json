@@ -1,0 +1,30 @@
+{
+  "id": "transformer-full",
+  "title": "Transformer · 编码器与解码器",
+  "guide": "原始编码器、解码器结构的简图。两边输入都包含位置信息。解码器的自注意力有因果掩码，交叉注意力用解码端状态作查询、编码器输出作键和值。每层还包含残差连接和归一化。训练时目标序列右移，生成时用已经生成的前缀。",
+  "diagram": {
+    "nodes": [
+      {"id":"tokens","label":"源序列嵌入","color":"blue","x":5,"y":0},
+      {"id":"prefix","label":"目标前缀嵌入","color":"blue","x":95,"y":0},
+      {"id":"self","label":"自注意力","color":"green","x":5,"y":26},
+      {"id":"masked","label":"掩码自注意力","color":"purple","x":95,"y":26},
+      {"id":"ffn1","label":"前馈网络","color":"green","x":5,"y":51},
+      {"id":"cross","label":"交叉注意力","color":"purple","x":95,"y":51},
+      {"id":"ffn2","label":"前馈网络","color":"purple","x":95,"y":76},
+      {"id":"next","label":"下个词的分布","color":"orange","x":95,"y":100}
+    ],
+    "edges": [
+      {"id":"tokens-self","from":"tokens","to":"self"},
+      {"id":"self-ffn1","from":"self","to":"ffn1"},
+      {"id":"prefix-masked","from":"prefix","to":"masked"},
+      {"id":"masked-cross","from":"masked","to":"cross"},
+      {"id":"cross-ffn2","from":"cross","to":"ffn2"},
+      {"id":"ffn1-cross","from":"ffn1","to":"cross","label":"键和值","color":"green"},
+      {"id":"ffn2-next","from":"ffn2","to":"next","label":"线性层 + Softmax"}
+    ],
+    "groups": [
+      {"id":"encoder","label":"编码器 × N","members":["self","ffn1"],"color":"green"},
+      {"id":"decoder","label":"解码器 × N","members":["masked","cross","ffn2"],"color":"purple"}
+    ]
+  }
+}

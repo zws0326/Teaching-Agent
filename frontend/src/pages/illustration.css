@@ -1,0 +1,76 @@
+.paged .concept-art{
+  --sketch-paper:var(--surface);color:var(--blueprint);margin:0;
+  min-height:clamp(164px,24vh,300px);width:100%;flex:1 1 0;position:relative;
+  display:grid;place-items:center;isolation:isolate
+}
+.paged .concept-art .teaching-print{
+  height:100%;position:absolute;inset:0;width:100%;margin:0;
+  border:0;padding:0;background:none;box-shadow:none;overflow:visible;
+  display:flex;align-items:center;justify-content:center;
+}
+.teaching-print>svg{display:block;height:100%;width:100%;max-width:100%;overflow:visible;font-family:var(--serif)}
+.teaching-print .bot-step,.teaching-print .file-tab,.triptych>button{transform-box:fill-box;transform-origin:center;cursor:pointer}
+.teaching-print .bot-step[data-ink],.teaching-print .bot-step:hover{filter:drop-shadow(2px 1px 7px #105cf654)}
+.teaching-print .paper-hit:hover rect,.teaching-print .paper-hit[data-ink] rect{fill:#ffaf3145;stroke:var(--stroke);stroke-width:1.6}
+.teaching-print .bot-step:focus-visible,.teaching-print .paper-hit:focus-visible{outline:2px dashed var(--accent2);outline-offset:4px}
+.teaching-print .archival-folder{width:97%}
+.teaching-print .companion-print{width:102%;max-width:none;flex:none}
+.teaching-print .triptych{display:flex;justify-content:space-between;align-items:center;width:98%;position:relative;max-width:870px}
+.triptych>button{
+  min-width:0;width:25.4%;display:flex;align-items:center;flex-direction:column;gap:14px;
+  position:relative;font:650 clamp(20px,3.1cqw,34px)/1.5 var(--book);text-align:center;color:var(--blueprint)
+}
+.triptych .ink-picture{width:100%;max-height:22vh;height:auto;filter:drop-shadow(1px 5px 0 #294cd00c)}
+.triptych>button>span{color:var(--ink);padding:0 .15em;text-wrap:balance}
+.triptych .dotted-curve{position:absolute;right:105%;width:38%;top:28%}
+.triptych>button[data-ink]>span{background:var(--hint);border-radius:.2em}
+.triptych>button:hover .ink-picture{translate:0 -4px;transition:translate .15s}
+@media(max-width:850px){
+  .paged .classroom[data-open=true] .concept-art{min-height:128px}
+  .classroom[data-open=true] .triptych .ink-picture{max-height:11vh}
+  .classroom[data-open=true] .triptych>button{gap:2px;font-size:16px}
+}
+/* A moving lens, an excerpt outside the folder, then evidence in the file.
+   Each illustration stays complete and still until a single step is requested. */
+.teaching-print .file-action{color:var(--blueprint);user-select:none}
+.file-action text{font-family:var(--signature)}
+.file-action .file-lens{animation:file-lookup 1.81s cubic-bezier(.29,.06,.25,.97) both}
+.file-action .file-transfer{animation:return-excerpt 2.14s cubic-bezier(.19,.7,.21,1) both}
+.file-action[data-motion="2"] .file-transfer{animation:file-excerpt 1.2s cubic-bezier(.2,.7,.23,.98) both}
+.file-action .extract{stroke-dasharray:1;animation:read-line .47s .38s ease both}
+.file-action .file-description{animation:file-label 2.14s ease both}
+.file-action .file-description path:last-child{stroke-dasharray:1;animation:read-line .4s .29s ease both}
+.file-action .file-verified{animation:file-label 1.68s .68s ease both}
+.file-action .file-verified path:last-child{stroke-dasharray:1;animation:read-line .21s .8s ease both}
+.file-action[data-motion="2"] .file-description{animation-delay:.28s}
+.teaching-print[data-paused] .file-action *,.hearing .teaching-print .file-action *{animation-play-state:paused!important}
+.teaching-print .archival-folder:has(.file-action) .paper-hit[data-ink] rect{fill:transparent;stroke:none}
+.cut-motion .file-action{visibility:hidden}
+@keyframes file-label{
+  0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}
+}
+@keyframes file-lookup{
+  0%{opacity:0;transform:translate(73px,175px) rotate(16deg) scale(.8)}
+  12%{opacity:1;transform:translate(177px,149px) rotate(-7deg)}
+  37%{transform:translate(308px,134px) rotate(3deg)}
+  55%{transform:translate(347px,154px) rotate(-3deg)}
+  75%,87%{opacity:1;transform:translate(506px,129px) rotate(1deg) scale(1.08)}
+  100%{opacity:0;transform:translate(526px,131px) rotate(-6deg) scale(.96)}
+}
+@keyframes return-excerpt{
+  0%{opacity:0;transform:translate(630px,212px) rotate(12deg) scale(.51)}
+  23%,46%{opacity:1;transform:translate(539px,165px) rotate(6deg)}
+  61%,88%{opacity:1;transform:translate(481px,132px) rotate(-5deg) scale(1.14)}
+  100%{opacity:0;transform:translate(477px,127px) rotate(-6deg)}
+}
+@keyframes file-excerpt{
+  0%{opacity:0;transform:translate(552px,110px) rotate(7deg) scale(.89)}
+  16%,28%{opacity:1;transform:translate(472px,121px) rotate(-5deg) scale(1.1)}
+  56%{opacity:1;transform:translate(471px,149px) rotate(-3deg) scale(.94)}
+  79%,100%{opacity:0;transform:translate(468px,235px) scale(.49)}
+}
+@keyframes read-line{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){
+  .file-action .file-transfer,.file-action .file-lens,.file-action .file-verified{display:none}
+  .file-action .file-description{animation:none}
+}

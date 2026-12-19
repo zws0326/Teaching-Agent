@@ -1,0 +1,24 @@
+{
+  "id": "transformer",
+  "title": "Transformer · 编码器块",
+  "guide": "原始 Transformer 的编码器子层采用残差相加后再归一化。两条跳连分别绕过自注意力与前馈网络。进入块之前已加入位置编码。整套模型还可补入解码器、掩码自注意力与交叉注意力。",
+  "diagram": {
+    "nodes": [
+      {"id":"x","label":"输入表示","color":"blue","x":10,"y":2},
+      {"id":"attn","label":"多头自注意力","color":"green","x":90,"y":2},
+      {"id":"sum1","label":"相加与归一化","color":"purple","x":89,"y":51},
+      {"id":"ffn","label":"前馈网络","color":"green","x":10,"y":51},
+      {"id":"sum2","label":"相加与归一化","color":"purple","x":10,"y":98},
+      {"id":"output","label":"输出表示","color":"blue","x":90,"y":98}
+    ],
+    "edges": [
+      {"id":"x-attn","from":"x","to":"attn"},
+      {"id":"attn-sum1","from":"attn","to":"sum1"},
+      {"id":"sum1-ffn","from":"sum1","to":"ffn"},
+      {"id":"ffn-sum2","from":"ffn","to":"sum2"},
+      {"id":"sum2-output","from":"sum2","to":"output"},
+      {"id":"x-sum1","from":"x","to":"sum1","label":"残差","dashed":true,"color":"orange"},
+      {"id":"sum1-sum2","from":"sum1","to":"sum2","label":"残差","dashed":true,"color":"orange"}
+    ]
+  }
+}

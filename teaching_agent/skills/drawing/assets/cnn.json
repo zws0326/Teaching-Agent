@@ -1,0 +1,22 @@
+{
+  "id": "cnn",
+  "title": "CNN · 卷积神经网络",
+  "guide": "沿箭头比较卷积和池化对高宽和通道的影响。以各层实际的窗口、填充和步幅为准，边长计算向下取整。层叠纸张示意通道，不代表实际张数。这个分类头把特征图展平后送入线性层。要比较另一种头，可改用全局平均池化。",
+  "diagram": {
+    "nodes": [
+      {"id":"image","label":"输入图像","color":"blue","x":6,"y":10,"shape":"stack","dims":[32,32,3]},
+      {"id":"conv1","label":"卷积 + ReLU","color":"green","x":50,"y":10,"shape":"stack","kernel":3,"padding":1,"channels":16},
+      {"id":"pool1","label":"最大池化","color":"purple","x":94,"y":10,"shape":"stack","kernel":2,"stride":2},
+      {"id":"conv2","label":"卷积 + ReLU","color":"green","x":94,"y":88,"shape":"stack","kernel":3,"padding":1,"channels":32},
+      {"id":"pool2","label":"最大池化","color":"purple","x":50,"y":88,"shape":"stack","kernel":2,"stride":2},
+      {"id":"head","label":"展平后分类","color":"orange","x":6,"y":88,"shape":"layer","units":4}
+    ],
+    "edges": [
+      {"id":"image-conv1","from":"image","to":"conv1"},
+      {"id":"conv1-pool1","from":"conv1","to":"pool1"},
+      {"id":"pool1-conv2","from":"pool1","to":"conv2"},
+      {"id":"conv2-pool2","from":"conv2","to":"pool2"},
+      {"id":"pool2-head","from":"pool2","to":"head"}
+    ]
+  }
+}

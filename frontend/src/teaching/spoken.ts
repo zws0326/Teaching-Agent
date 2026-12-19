@@ -1,0 +1,1 @@
+export type ShortLine={turn:string;correction?:boolean;revised?:string[];text:string;after?:string[];target:string|null;view?:number;part:number;at:number;from:number;end:number;zone?:string;color?:string}

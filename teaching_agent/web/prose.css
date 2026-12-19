@@ -1,0 +1,39 @@
+.ta-prose.ta-document{white-space:normal;line-break:strict;overflow-wrap:anywhere;min-width:0}
+.ta-prose.ta-document p{white-space:pre-line}
+.ta-prose.ta-document :is(p,ol,ul,blockquote,pre,h4){margin:0}
+.ta-document>*+*{margin-top:.57em!important}
+.ta-document :is(ol,ul){padding-inline-start:1.42em}
+.ta-document li+li{margin-top:.24em}
+.ta-document li::marker,.ta-index{color:var(--accent);font-weight:650}
+.ta-document blockquote,.ta-rich[data-quoted]{border-left:.14em solid var(--accent);padding-left:.55em;color:#25456f}
+.ta-prose a{color:#1343b3;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.ta-prose .ta-equation{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;line-height:1.25}
+.ta-equation .katex{font-size:1.04em;letter-spacing:0}
+.ta-equation .katex-display{margin:.18em 0}
+.ta-document pre{overflow:auto;white-space:pre;max-width:100%;border-radius:10px}
+.ta-prose pre code{font:inherit;background:none;padding:0}
+.ta-grid-scroll{overflow:auto;max-width:100%;line-height:1.48}
+.ta-grid-scroll table{width:100%;border-collapse:collapse;font-size:.94em}
+.ta-grid-scroll :is(th,td){padding:.28em .56em;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+.ta-grid-scroll th{font-weight:650;color:var(--ink);background:var(--wash)}
+.ta-rich .ta-run{position:relative;display:inline-block;white-space:pre;line-height:inherit}
+.ta-rich .ta-run[data-rendered]>span{color:transparent}
+.ta-rich .ta-run[data-rendered]>span::selection{background:#b8d9ff;color:transparent}
+.ta-rich .ta-run[data-rendered]>canvas{display:block}
+.ta-rich strong{font-weight:750;color:#123b92}
+.ta-rich[data-heading] strong{color:#0b2050;font-weight:800}
+.ta-rich code{font-size:.88em;color:#16398b;background:#ecf1ff;border-radius:.25em;padding:.04em .19em}
+.ta-rich del{text-decoration:line-through}
+.ta-rich .ta-equation{max-width:min(11em,67cqw);scrollbar-width:thin}
+.ta-rich[data-block]{
+  font:450 .78em/1.48 var(--ui);max-width:min(16em,73cqw);min-height:0;max-height:min(32vh,10em);
+  overflow:auto;overscroll-behavior:contain;white-space:normal;scrollbar-width:thin;cursor:auto
+}
+.ta-rich[data-block] pre{margin:0;white-space:pre;font-size:.96em;padding:.42em .6em;overflow:visible;width:max-content}
+.ta-rich[data-block] pre code{font:inherit;white-space:pre;background:none;padding:0}
+.ta-rich[data-block] .ta-grid-scroll{overflow:visible}
+.ta-caption:has([data-block]) .ta-tip,.ta-caption:has([data-block]) .ta-skin:after{display:none}
+@media print,(forced-colors:active){
+ .ta-rich .ta-run[data-rendered]>canvas{display:none}
+ .ta-rich .ta-run[data-rendered]>span{color:inherit}
+}

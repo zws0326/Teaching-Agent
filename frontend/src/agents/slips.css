@@ -1,0 +1,55 @@
+.ablation .context-slip{
+  position:relative;z-index:1;
+  --chart-paper:color-mix(in srgb,var(--wash) 74%,var(--surface));
+  border-color:color-mix(in srgb,var(--accent2) 41%,var(--rule));padding:0 23px;border-radius:15px;
+  background:var(--dust) 0 0/9px 9px,var(--chart-paper);
+  box-shadow:0 8px 19px -20px #264797;
+}
+.ablation .slip-head{
+  position:relative;margin:0 -23px;padding:10px 21px;min-height:54px;
+  background:linear-gradient(107deg,#1d4093,#3054ad);border-radius:14px 14px 0 0;color:#f7faff;
+}
+.ablation .slip-head>span{color:#d1dffa;font-size:.9em}
+.ablation .slip-head>b{color:white}
+.ablation .slip-head .revise{background:#ffffff14;color:white;border:1px solid #ffffff4a;border-radius:18px;padding:6px 13px}
+.ablation .slip-head .revise:hover{background:#fff2;color:#fff}
+.ablation .tool-row{margin-block:7px}
+.ablation .tool-row>span{color:var(--text)}
+.ablation .slip-card{box-shadow:0 6px 13px -6px #19295518,0 1px 2px #2139710f;gap:7px}
+.ablation .slip-card.changed{border-color:color-mix(in srgb,var(--accent2) 48%,var(--rule))}
+.ablation .slip-card.changed>span>svg{color:var(--accent)}
+.ablation .slip-link{padding:4px 10px;letter-spacing:.05em;color:var(--accent);border-radius:7px;font-size:.9em}
+.ablation .receipt-ticket{
+  --slip-tone:color-mix(in srgb,var(--surface) 72%,var(--good-wash));
+  background:linear-gradient(96deg,var(--slip-tone),var(--surface));user-select:none;touch-action:none;cursor:grab;
+  transition:transform .5s cubic-bezier(.15,.85,.28,1.12),height .34s,box-shadow .25s,background .2s;
+}
+.receipt-ticket .card-grip{position:absolute;right:12px;top:12px;opacity:.53}
+.ablation .slip-card b{font-weight:635;letter-spacing:.01em;font-size:1.41em}
+.ablation .receipt-ticket:hover{transform:translateY(4px) rotate(-.7deg);box-shadow:0 10px 18px -9px #06374032;background:var(--surface)}
+.ablation .receipt-ticket[data-dragging]{cursor:grabbing;transition:none!important;box-shadow:0 20px 38px -11px #142f6552;z-index:5}
+.ablation .receipt-place[data-pulling=true] .paper-imprint{background:var(--warm-wash);border-color:var(--warm);color:var(--warm)}
+.ablation .receipt-place[data-pulling=true] .empty-ticket{background:var(--good-wash);border-color:var(--good)}
+.paper-imprint{width:100%;height:100%;border:1px dashed var(--accent2);border-radius:10px;color:var(--dim);font:520 .96em var(--ui);display:grid;place-items:center;background:var(--wash);transition:background .18s}
+.ablation .empty-ticket{border-color:var(--stroke);background:repeating-linear-gradient(124deg,var(--stroke-pale),var(--stroke-pale) 4px,var(--surface) 4px,var(--surface) 10px);gap:9px}
+.ablation .empty-ticket>*{background:var(--surface);color:var(--warn);padding:0 8px;border-radius:4px}
+.ablation .empty-ticket .hole{font:610 1.14em/1.56 var(--ui);color:var(--warn)}
+.ablation .call-match{background:var(--chart-paper);border-top:1px dashed var(--accent2);border-radius:0 0 12px 12px}
+.ablation .call-match code{letter-spacing:.02em}
+.ablation .ticket-tray{background:linear-gradient(to right,color-mix(in srgb,var(--stroke-pale) 80%,var(--paper)),transparent);position:relative;border-radius:12px;pointer-events:none}
+.ablation .ticket-tray>div{font-size:.93em;gap:9px;pointer-events:auto}
+.ablation .receipt-ticket.parked:is(:hover,:focus-visible){box-shadow:0 8px 22px -9px #0c665356,0 0 0 1.5px var(--good);transform:translateY(calc(var(--offset) - 4px)) rotate(-1deg)}
+.ablation .receipt-ticket:hover .card-grip{opacity:1}
+.ablation .receipt-ticket:not(.parked)[data-candidate]{transform:translateY(7px) rotate(1deg);outline-color:var(--good);box-shadow:0 13px 16px -8px #19593836}
+.ablation .receipt-ticket[data-dragging]>*{pointer-events:none}
+.ablation .ticket-tray b{color:var(--warn);padding:4px 8px;border:1px solid currentColor;border-radius:4px;transform:rotate(-2.5deg);font-weight:600}
+.ablation .receipt-ticket.parked{transform:translateY(var(--offset)) rotate(-2.2deg);border-color:color-mix(in srgb,var(--good) 45%,transparent);box-shadow:0 9px 15px -9px #18376e35}
+.ablation .receipt-ticket.parked b{font-size:1.15em}
+.ablation .ablation-choices{gap:8px;padding-bottom:14px}
+.ablation .ablation-choices button{border-radius:8px;padding:8px 13px;min-height:39px}
+.ablation .ablation-choices button[aria-pressed=true]{box-shadow:0 4px 8px -5px var(--accent)}
+@container plate (max-width:690px){
+  .ablation .slip-card b{font-size:1.11em}
+  .ablation .slip-head>span{display:none}
+  .ablation .ticket-tray>div{gap:6px}
+}

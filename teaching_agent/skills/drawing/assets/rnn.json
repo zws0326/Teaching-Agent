@@ -1,0 +1,31 @@
+{
+  "id": "rnn",
+  "title": "RNN · 循环网络的时间展开",
+  "guide": "同一单元在不同时间步共享参数。xᵢ 是输入，hᵢ 是隐藏状态，yᵢ 表示逐步读出。图中省略初始状态 h₀。对只需要最终预测的任务，可只保留最后一个读出。",
+  "diagram": {
+    "nodes": [
+      {"id":"x1","label":"x₁","color":"blue","x":7,"y":99,"shape":"circle"},
+      {"id":"h1","label":"h₁","color":"green","x":7,"y":50},
+      {"id":"y1","label":"y₁","color":"orange","x":7,"y":1,"shape":"circle"},
+      {"id":"x2","label":"x₂","color":"blue","x":50,"y":99,"shape":"circle"},
+      {"id":"h2","label":"h₂","color":"green","x":50,"y":50},
+      {"id":"y2","label":"y₂","color":"orange","x":50,"y":1,"shape":"circle"},
+      {"id":"x3","label":"x₃","color":"blue","x":93,"y":99,"shape":"circle"},
+      {"id":"h3","label":"h₃","color":"green","x":93,"y":50},
+      {"id":"y3","label":"y₃","color":"orange","x":93,"y":1,"shape":"circle"}
+    ],
+    "edges": [
+      {"id":"h1-h2","from":"h1","to":"h2","color":"green"},
+      {"id":"h2-h3","from":"h2","to":"h3","color":"green"},
+      {"id":"x1-h1","from":"x1","to":"h1"},
+      {"id":"h1-y1","from":"h1","to":"y1"},
+      {"id":"x2-h2","from":"x2","to":"h2"},
+      {"id":"h2-y2","from":"h2","to":"y2"},
+      {"id":"x3-h3","from":"x3","to":"h3"},
+      {"id":"h3-y3","from":"h3","to":"y3"}
+    ],
+    "groups": [
+      {"id":"shared","label":"共享参数","members":["h1","h2","h3"],"color":"green"}
+    ]
+  }
+}

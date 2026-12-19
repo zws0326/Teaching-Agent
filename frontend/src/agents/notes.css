@@ -1,0 +1,42 @@
+.aside{
+  margin-top:1.05em;color:var(--text);padding:0;border:0;
+  font-size:.935em;letter-spacing:.01em
+}
+.aside summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:38px;padding:5px 0;font:500 16px/1.6 var(--ui);letter-spacing:0;color:var(--accent)}
+.aside summary::-webkit-details-marker{display:none}
+.aside summary .lucide{transition:transform .24s}
+.aside[open] summary .lucide{transform:rotate(180deg)}
+.aside-body{border-left:2px solid var(--accent2);padding:0 0 0 19px;animation:rise .23s ease-out}
+.aside-body p{margin:.65em 0;text-align:justify}
+.aside-body pre{font-size:.9em}
+.aside-body pre b{font-weight:630;color:var(--accent)}
+.aside-body pre mark,.weather-code mark{background:var(--hint);color:var(--accent);border-radius:3px;padding:2px 3px}
+.history-calc{padding:19px 24px;background:var(--wash);border-radius:10px;font:460 16px/1.7 var(--ui);margin:18px 0}
+.history-calc label{display:flex;gap:8px;align-items:center}
+.history-calc input{margin-left:14px;flex:1;accent-color:var(--accent)}
+.history-columns{display:flex;align-items:end;gap:10px;margin-top:24px;min-height:100px}
+.history-columns>div{flex:1;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:center;color:var(--dim);font:15px/1.6 var(--digits)}
+.history-columns i{height:7px;background:var(--accent2);border-radius:2px}
+.history-columns i:first-child{background:var(--accent)}
+.history-calc output{display:block;text-align:center;font:480 17px/1.7 var(--digits);margin-top:16px}
+.history-calc strong{color:var(--accent)}
+.weather-code,.refund{margin:1.5em 0 1em;font:450 16px/1.7 var(--ui);letter-spacing:0}
+.code-label,.weather-sequence,.refund-top,.refund-evidence,.refund-evidence>div{display:flex;align-items:center;gap:8px}
+.code-label{margin-bottom:13px;font-weight:540}
+.code-label span{margin-left:auto;color:var(--dim);font-size:14px;font-weight:440}
+.weather-sequence{border-bottom:1px solid var(--rule);gap:20px}
+.weather-sequence button{color:var(--dim);min-height:42px;padding:4px 8px;font-size:15px;border-bottom:2px solid transparent}
+.weather-sequence button[aria-pressed=true]{color:var(--accent);font-weight:550;border-color:currentColor}
+.weather-code pre{margin:14px 0;font-size:16px;display:flex;align-items:center;min-height:94px}
+.weather-code pre i,.weather-code pre b{font-style:normal;font-weight:560;color:var(--good)}
+.weather-code p{color:var(--dim);font-size:15.5px}
+.refund{padding:22px 24px;background:var(--wash);border-radius:12px}
+.refund-top{gap:14px;margin-bottom:16px}
+.refund-top span{color:var(--accent);font-size:14px}
+.refund-top b,.refund-evidence b{font-weight:560}
+.refund-evidence{gap:14px}
+.refund-evidence>div{flex:1;background:var(--surface);padding:13px 17px;border-radius:8px;justify-content:space-between}
+.refund-evidence span{font-size:14px;color:var(--dim)}
+.refund-evidence .lucide{color:var(--accent)}
+.refund .test-options{font-size:15px;margin-top:16px}
+.lab-samples span{gap:7px}

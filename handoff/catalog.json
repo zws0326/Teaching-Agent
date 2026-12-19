@@ -1,0 +1,16 @@
+{
+  "courses": [
+    {
+      "id": "ai-agents",
+      "title": "深入理解 AI Agent",
+      "chapters": [
+        {
+          "id": "ch01",
+          "title": "AI Agent 入门",
+          "file": "chapter-01.json",
+          "revision": "1"
+        }
+      ]
+    }
+  ]
+}

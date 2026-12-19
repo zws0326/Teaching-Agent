@@ -1,0 +1,21 @@
+{
+  "name": "teaching-agent-presentation",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "katex": "0.19.1",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "mdast-util-math": "3.0.0",
+    "micromark-extension-cjk-friendly": "2.0.3",
+    "micromark-extension-gfm": "3.0.0",
+    "micromark-extension-math": "3.1.0",
+    "remend": "1.5.2"
+  },
+  "scripts": {
+    "build": "node teaching_agent/web/build.mjs",
+    "start": "python -m teaching_agent",
+    "check": "npm --prefix frontend run check",
+    "test": "python -m unittest discover -s teaching_agent/tests"
+  }
+}

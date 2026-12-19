@@ -1,0 +1,27 @@
+{
+  "name": "teaching-agent-classroom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit -p ../teaching_agent/web/tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.2.6",
+    "@fontsource/kalam": "5.3.1",
+    "@fontsource/long-cang": "5.3.1",
+    "hanzi-writer-data": "2.0.1",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}

@@ -1,0 +1,32 @@
+@import './pen-fonts.css';
+@font-face{font-family:"Lesson Pen";src:url(/type/wenkai-medium.woff2) format("woff2");font-style:normal;font-weight:400 560;font-display:swap}
+:root{--signature:"Lesson Pen","Lesson Pen Extended","Kalam","Long Cang","KaiTi","楷体",cursive}
+.writing{
+  --ink-size:clamp(27px,2vw,32px);
+  position:relative;display:inline-block;max-width:100%;font:400 var(--ink-size)/1.24 var(--signature);
+  letter-spacing:-.046em;text-decoration:none;overflow-wrap:anywhere;
+  white-space:pre-wrap;word-break:normal;line-break:strict;
+  font-synthesis:none;vertical-align:middle;-webkit-font-smoothing:antialiased;
+}
+.writing .pen-joined{display:inline-block;white-space:nowrap}
+.canvas-node>.writing .pen-aside{
+  display:block;margin-top:.28em;font-size:clamp(19px,min(.8em,calc((var(--node-span,225px) - 34px)/6.05)),27px);
+  line-height:1.36;letter-spacing:0;text-wrap:balance
+}
+.canvas-node>.writing .pen-clause{display:inline-block;max-width:100%;vertical-align:top}
+.writing .pen-word{font-size:.825em;line-height:1.1;letter-spacing:.002em;display:inline-block;max-width:100%;white-space:nowrap}
+.writing .pen-word:has([data-glyph]:nth-child(13)){white-space:normal}
+.writing [data-glyph]{display:inline-block;mask-size:100% 100%;mask-repeat:no-repeat;line-height:1.07}
+.writing [data-glyph]:nth-child(4n+1){rotate:-1.7deg}
+.writing [data-glyph]:nth-child(4n+3){translate:0 -.02em;rotate:1deg}
+.chalk-word:has(.writing),.chalk-relation:has(.writing){animation:none}
+.slate .writing{--ink-size:clamp(24px,1.92vw,29px)}
+.slate .chalk-relation .writing{--ink-size:25px}
+.slate .chalk-word .writing{color:var(--teacher-ink,var(--accent))}
+.slate .chalk-ref:has(.writing){text-decoration:none}
+.slate .chalk-row>b .writing{--ink-size:24px;color:var(--teacher-ink,var(--warm))}
+.teacher-margin .writing,.aside-marks .writing{--ink-size:clamp(26px,2vw,31px)}
+.teacher-margin:has(.writing){border-left:0;padding:4px 7px;color:var(--accent);border-radius:15px}
+@media(max-width:900px){
+  .slate .writing,.slate .chalk-row>b .writing{--ink-size:22px}
+}

@@ -1,0 +1,16 @@
+{
+  "id": "convolution",
+  "title": "二维卷积 · 滑动窗口",
+  "guide": "深度学习常用互相关示例，不翻转卷积核。步幅为 1，无填充。高亮区域逐项相乘并求和，输出左上角为 1 − 2 = −1。移动高亮时同步定位结果。矩阵数值由绘图者提供，修改输入后需重新计算。",
+  "diagram": {
+    "nodes": [
+      {"id":"input","label":"输入","color":"blue","x":1,"y":40,"shape":"matrix","cells":[[1,2,1],[0,2,3],[1,1,2]],"region":[1,1,2]},
+      {"id":"filter","label":"卷积核","color":"green","x":50,"y":40,"shape":"matrix","cells":[[1,0],[0,-1]]},
+      {"id":"out","label":"输出","color":"orange","x":99,"y":40,"shape":"matrix","cells":[[-1,-1],[-1,0]],"region":[1,1,1]}
+    ],
+    "edges": [
+      {"id":"input-filter","from":"input","to":"filter","label":"⊙","arrow":"none"},
+      {"id":"filter-out","from":"filter","to":"out","label":"求和"}
+    ]
+  }
+}

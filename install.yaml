@@ -1,0 +1,38 @@
+# Agent-readable Windows deployment plan. See AGENTS.md for verification.
+product: Teaching Agent
+release: v4.2.1
+repository: https://github.com/personoj/Teaching-Agent
+platform: windows-x64
+distribution:
+  preferred: standalone
+  archive: https://github.com/personoj/Teaching-Agent/releases/download/v4.2.1/Teaching-Agent.exe
+  checksum: https://github.com/personoj/Teaching-Agent/releases/download/v4.2.1/SHA256SUMS.txt
+  executable: Teaching-Agent.exe
+  runtime: embedded
+  administrator: false
+source_build:
+  environment: environment.yml
+  python: "3.13"
+  node: "22"
+  package: launcher/package_windows.py
+  dependencies: launcher/windows-requirements.lock
+  output: release/Teaching-Agent.exe
+verification:
+  runner: powershell.exe
+  script: launcher/verify-install.ps1
+  isolated: true
+  passes: [first_launch, restart]
+  model_requests: false
+  expected:
+    courses: 2
+    pages: 129
+    drawing_examples: 12
+    websocket: ready
+  manual_checks: [lesson_navigation, free_class, cnn_preview, edit_pooling_stride]
+classroom:
+  host: 127.0.0.1
+  port: 4182
+  default_path: /desktop.html?teacher=open
+  free_path: /desktop.html?page=classroom
+  studio_path: /desktop.html?studio=drawing
+  credentials: teacher_enters_in_tray

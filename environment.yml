@@ -1,0 +1,11 @@
+name: teaching-agent
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - nodejs=22
+  - uv>=0.10
+  - pip
+  - pip:
+      - aiohttp==3.14.5
+      - jsonschema==4.26.0

@@ -1,0 +1,38 @@
+.speech-glass{
+  --glass:rgba(255,255,255,.953);--halo:#29425b25;
+  position:relative;isolation:isolate;padding:.425em .86em .47em;
+  font:400 clamp(22px,1.77vw,28px)/1.39 var(--ui);
+  letter-spacing:.005em;color:#111521;text-rendering:optimizeLegibility;
+}
+.speech-glass[data-color=green]{--glass:#46d47b;--halo:#175c383b;color:#06281a}
+.speech-glass[data-color=blue]{--glass:#a3d9ff;--halo:#0038b529;color:#0e2849}
+.speech-glass[data-color=red]{--glass:#ffac97;--halo:#ab281a24;color:#421214}
+.speech-paper{
+  position:absolute;left:0;top:0;z-index:-1;pointer-events:none;border-radius:1.03em;
+  background:var(--glass);backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 2px 5px #132d5308,0 11px 29px -9px var(--halo),0 0 0 1px #2a498a12,inset 0 1px 0 #ffffffa6;
+  transition:background .21s ease-out,box-shadow .18s, width var(--paper-time,36ms) cubic-bezier(.28,.12,.26,1),height 74ms ease-out
+}
+.speech-text{display:block;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-break:strict;transition:color .18s}
+.speech-tip{
+  position:absolute;left:0;top:0;width:.72em;height:.72em;border-radius:50%;translate:-50% -50%;
+  display:block;background:#101420;box-shadow:0 0 0 .05em #ffffff35;
+  transition:background-color .14s,opacity .18s;pointer-events:none
+}
+.speech-glass[data-progress=seed] .speech-tip{width:.53em;height:.53em;transition:none}
+.speech-glass[data-progress=flow] .speech-tip{height:.57em;width:.57em}
+.speech-glass[data-progress=done] .speech-tip{
+  background:var(--glass);box-shadow:0 0 0 1px #21395610,0 .1em .35em var(--halo);
+  transition:background .21s,opacity .18s;
+  animation:tip-away .42s 1.15s ease both
+}
+.speech-glass[data-standing][data-progress=done] .speech-tip{animation-delay:2s}
+@keyframes tip-away{to{opacity:0;scale:.57}}
+[data-paper=night] .speech-glass[data-color=ink]{--glass:#eef3fff2;--halo:#01081687}
+@media(prefers-reduced-motion:reduce){
+  .speech-tip{display:none}
+  .speech-paper,.speech-text{transition:none}
+}
+@media(max-width:815px){
+  .speech-glass{font-size:clamp(18px,3.5vw,22px)}
+}

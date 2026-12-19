@@ -1,0 +1,119 @@
+/* A student's sheet and the teacher's live writing surface share the same
+   baseline, paper, and masthead as a book lesson. */
+.independent-head .studio-name,.return-book,.worksheet-actions,.sheet-heading,.sheet-heading h2,
+.compose-actions,.compose-actions .privacy,.material-controls,.sheet-pager{display:flex;align-items:center}
+.studio-name{gap:clamp(13px,1.5vw,24px);font:720 clamp(21px,1.75vw,31px)/1.25 var(--serif);letter-spacing:.06em}
+.studio-name>svg,.sheet-heading>h2>svg{color:var(--accent)}
+.studio-name span{padding-left:clamp(13px,1.44vw,24px);border-left:1px solid var(--rule)}
+.independent .return-book{
+  gap:8px;font:550 clamp(15px,1.1vw,18px)/1.3 var(--ui);padding:9px 11px;color:var(--dim);
+  text-decoration:none;border-radius:9px
+}
+.return-book:is(:hover,:focus-visible){color:var(--accent);background:var(--wash)}
+.independent .exercise-leaf{--edge:clamp(28px,6cqw,70px)}
+.sheet-heading{
+  margin:clamp(16px,2.7vh,37px) var(--edge) 0;justify-content:space-between;gap:9px;min-height:40px;flex:none
+}
+.sheet-heading h2{font:700 clamp(22px,3.77cqw,37px)/1.41 var(--serif);letter-spacing:.05em;gap:.55em;white-space:nowrap}
+.sheet-heading h2 svg{width:1.02em;height:1.02em}
+.worksheet-actions{gap:14px}
+.worksheet-actions button,.material-controls button,.compose-actions button,.classroom-main button{
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:36px;padding:5px 10px;
+  background:none;border-radius:8px;font:530 clamp(14px,2.2cqw,17px)/1.5 var(--ui);color:var(--accent)
+}
+.worksheet-actions button:hover,.material-controls button:hover,.compose-actions button:hover,.classroom-main button:hover{background:var(--wash)}
+.sheet-pager{gap:4px;font:500 clamp(14px,2.3cqw,17px)/1 var(--digits);color:var(--dim);white-space:nowrap}
+.sheet-pager button{min-width:32px;padding:4px}
+.sheet-pager b{font-weight:400;opacity:.55}
+.sheet-pager button:disabled{opacity:.32;background:none}
+.paged .independent .exercise-leaf>article{scrollbar-gutter:stable both-edges}
+.worksheet{
+  --gutter:max(16px,calc(var(--edge) - 6px));--pad:clamp(25px,5.8vh,66px);
+  width:100%;padding:var(--pad) var(--gutter) 42px;min-height:100%;flex:1 0 auto;
+  display:flex;flex-direction:column;position:relative;animation:leaf-reveal .34s cubic-bezier(.17,.75,.27,1) both;
+}
+.worksheet[data-fresh]{justify-content:center;padding-block:clamp(16px,4vh,52px) clamp(42px,11vh,136px)}
+.compose-sheet,.sheet-material,.classroom-main{width:min(100%,850px);align-self:center;flex:none}
+.page-greeting{position:relative;margin-bottom:clamp(24px,5.7vh,60px);padding-top:clamp(21px,5vh,60px);display:flex;flex-direction:column;align-items:flex-start}
+.page-greeting h1{
+  color:var(--ink);font:745 clamp(33px,min(7.77cqw,7.45vh),77px)/1.42 var(--serif);letter-spacing:.018em;
+  margin:clamp(14px,2.1vh,26px) 0 0;line-break:strict;max-width:100%;text-wrap:balance
+}
+.page-greeting em{position:relative;display:inline-block;font-style:normal;color:var(--accent)}
+.page-greeting em svg{position:absolute;color:var(--stroke);left:-.02em;width:107%;height:.21em;bottom:.04em}
+.page-greeting .slashes{width:clamp(30px,5.3cqw,49px);height:9px;margin-left:3px}
+.paper-flight{position:absolute;color:var(--accent);width:clamp(168px,39cqw,323px);right:0;top:0;translate:2% -39%;overflow:visible;pointer-events:none}
+.paper-flight .glide{transform-origin:222px 53px;animation:unfold-plane .85s cubic-bezier(.16,.76,.29,1) both}
+@keyframes unfold-plane{from{transform:translate(-25px,11px) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.compose-sheet textarea{
+  --row:clamp(40px,min(6.3cqw,5.8vh),57px);
+  display:block;width:100%;max-width:100%;padding:0 1px 2px;border:none;border-radius:0;margin:0;
+  color:var(--ink);caret-color:var(--accent);scrollbar-width:thin;scrollbar-color:var(--rule) transparent;
+  font:490 clamp(20px,3.45cqw,30px)/var(--row) var(--book);letter-spacing:.018em;resize:none;
+  outline:0;line-break:strict;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),#2f53902e calc(var(--row) - 1px) var(--row)) local
+}
+.compose-sheet textarea:focus{background-image:repeating-linear-gradient(transparent 0 calc(var(--row) - 1px),#22458a52 calc(var(--row) - 1px) var(--row))}
+.compose-sheet textarea::placeholder{color:#667895;opacity:.91;font-weight:440;letter-spacing:0}
+.compose-actions{margin-top:clamp(20px,3.45vh,43px);justify-content:space-between;gap:13px}
+.compose-actions .privacy{gap:7px;color:var(--dim);font:450 clamp(14px,2.12cqw,16px)/1.5 var(--ui)}
+.compose-actions .send-sheet{
+  color:#fff;background:var(--accent);font-size:clamp(16px,2.45cqw,19px);letter-spacing:.025em;
+  min-height:46px;padding:11px 22px;gap:12px;border-radius:26px;transition:background .2s,transform .2s,box-shadow .2s;
+  box-shadow:0 7px 19px -10px #163fbb91
+}
+.compose-actions .send-sheet:enabled:hover{background:#0b2d99;transform:translateY(-1px)}
+.compose-actions .send-sheet:disabled{color:#52698f;background:#edf0f6;cursor:default;box-shadow:none}
+.material-controls{justify-content:space-between;gap:10px;margin-bottom:clamp(18px,2vh,33px)}
+.material-controls button{color:var(--dim)}
+.sheet-material>p,.classroom-main [data-note]>p{
+  white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty;line-break:strict;
+  font:470 clamp(21px,3.53cqw,31px)/1.78 var(--book);letter-spacing:.01em;color:var(--ink)
+}
+.sheet-material>p[data-length=short]{font:670 clamp(28px,min(5.25cqw,5.7vh),52px)/1.57 var(--serif);text-wrap:balance}
+.sheet-material>p[data-length=long],.classroom-main [data-note]>p{font:460 clamp(19px,3.04cqw,25px)/1.85 var(--book)}
+.classroom-main:empty{display:none}
+.classroom-main>figure,.classroom-main [data-note]{position:relative;margin:clamp(20px,3.78vh,40px) 0 0;padding:22px 26px 14px;border-top:1px solid var(--rule);animation:board-words .34s both}
+.classroom-main>figure{display:grid;place-items:center;background:radial-gradient(circle,#4261a224 .78px,transparent 1px) 0 0/16px 16px}
+.classroom-main [data-note]{padding:22px 30px 0 0}
+.classroom-main button{position:absolute;right:0;top:5px;min-width:34px;color:var(--dim)}
+.classroom-main .worksheet-plate{display:block;width:100%;max-height:55vh;overflow:visible;color:#1e4292}
+.worksheet-plate [data-tint=red]{color:#bd3921}.worksheet-plate [data-tint=blue]{color:#1656ca}.worksheet-plate [data-tint=green]{color:#087749}
+.kept-term{
+  display:flex;width:100%;height:100%;align-items:center;justify-content:center;
+  font:500 24px/1.19 var(--signature);white-space:pre-line;text-align:center;
+  text-wrap:balance;overflow-wrap:anywhere
+}
+.kept-term .ink-picture{display:block;width:100%;height:100%}
+.excerpt-hint{font:500 15px/1.5 var(--ui);color:var(--dim);margin:20px 0 0}
+.board-heading .take-reference{font-size:15px;white-space:nowrap}
+.independent .blank-board{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:clamp(14px,2.4vh,26px);color:var(--blueprint);pointer-events:none;
+  animation:quiet-ink .5s ease-out both
+}
+.blank-board svg{display:block;width:min(47cqw,302px);height:auto;overflow:visible;rotate:-3deg}
+.blank-board p{color:var(--accent);font:500 clamp(20px,3.95cqw,32px)/1.53 var(--signature);transform:rotate(-2deg)}
+@keyframes quiet-ink{from{opacity:0;transform:translateY(5px)}to{opacity:.92;transform:none}}
+.kept-term .board-chart{height:100%}
+@container board (max-width:525px){.take-reference span{display:none}.independent .board-heading .board-actions{gap:2px}.independent .read-toggle{padding-inline:4px}}
+@container leaf (max-width:510px){
+  .worksheet-actions{gap:5px}.worksheet-actions>button span{display:none}.sheet-heading h2{font-size:21px}
+  .compose-actions .send-sheet{padding:10px 15px;gap:7px}
+}
+@media(max-width:850px){
+  .classroom.independent[data-open=true] .course-leaf{height:47%}
+  .classroom.independent .teacher-leaf{top:47%;height:53%}
+  .independent .sheet-heading{margin-top:7px;min-height:32px}.sheet-heading h2{font-size:20px}
+  .independent .worksheet{padding-block:12px 24px}
+  .independent[data-open=true] .page-greeting{margin-bottom:10px;padding-top:4px}
+  .independent[data-open=true] .page-greeting h1{font-size:clamp(25px,4.2vh,36px);margin:0}
+  .independent[data-open=true] .paper-flight{width:138px;translate:0 -14%}
+  .independent[data-open=true] .compose-sheet textarea{--row:36px;height:110px;font-size:18px}
+  .independent[data-open=true] .page-greeting>.slashes{display:none}
+  .independent .compose-actions{margin-top:14px}.independent .send-sheet{min-height:37px;padding:7px 15px}
+  .independent .blank-board{gap:8px}
+  .independent .blank-board svg{max-height:13vh}
+  .independent .blank-board p{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.paper-flight .glide,.independent .blank-board{animation:none}}

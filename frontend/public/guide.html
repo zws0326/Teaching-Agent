@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品手记与演示词 · Teaching Agent</title>
+<link rel="icon" href="/book.svg">
+<style>
+@font-face{font-family:Book;src:url(/type/book-sc.woff2)}
+@font-face{font-family:Text;src:url(/type/noto-sans-sc.woff2)}
+body{background:#fcfbf8;color:#152445;font:17px/1.8 Text,sans-serif;margin:auto;padding:6vh 6vw;max-width:780px}
+a,b{color:#1646bd}a{text-underline-offset:5px}h1,h2{font-family:Book,serif;line-height:1.4}h1{font-size:clamp(30px,5vw,46px);margin:1rem 0}h2{margin:2rem 0 .5rem}p{margin:.6rem 0}
+blockquote{margin:12px 0;border-left:3px solid #f06b40;padding:12px 20px;background:white}
+header{display:flex;align-items:center;gap:12px}header img{width:35px}footer{margin:32px 0;padding-top:12px;border-top:1px solid #dde0ed}
+</style></head>
+<body>
+<header><img src="/book.svg" alt=""><b>Teaching Agent</b></header>
+<h1>把一个问题讲到看得见</h1>
+<p>翻开课程，左侧是教材，右侧是老师的板书。你可以选中图里的一个节点追问，也可以请老师直接改图。下面是三组可以复制试讲的提问。</p>
+<h2>01　从课文出发</h2>
+<a href="/desktop.html?teacher=open" target="_blank">打开 AI Agent 入门</a>
+<blockquote>把课件翻到讲上下文的那一页，圈出最关键的一句话。在右边用一张图解释，为什么资料库里有答案，模型还是可能答错？</blockquote>
+<h2>02　在同一张图里比较</h2>
+<a href="/desktop.html?page=classroom" target="_blank">打开自由课堂</a>
+<blockquote>画一条 y = 2x 的直线。先别告诉我它和 y = x² 有几个交点。</blockquote>
+<p>等老师画完，再接着问。</p>
+<blockquote>把抛物线叠加到刚才的坐标系里，标出两个交点。让我自己看一看哪一段直线更高。</blockquote>
+<h2>03　让学生接手改图</h2>
+<a href="/desktop.html?studio=drawing" target="_blank">打开绘图备课</a>
+<blockquote>画一个卷积神经网络，给每一层标出特征图的尺寸，解释池化层的作用。</blockquote>
+<p>点选其中一个池化层，接着输入“把这一层换成平均池化，其他结构保留”。也可以在绘图备课中为课程保存自己的图例。</p>
+<footer>右键点击系统托盘的书本图标可以更换 DeepSeek API Key。请勿在提问框里发送密钥。文字问答使用你的 DeepSeek 额度，退出服务前请自行保留需要的课堂内容。</footer>
+</body></html>

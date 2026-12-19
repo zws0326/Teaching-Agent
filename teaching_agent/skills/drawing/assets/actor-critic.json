@@ -1,0 +1,22 @@
+{
+  "id": "actor-critic",
+  "title": "Actor–Critic · 策略与价值",
+  "guide": "Actor 给出动作分布，Critic 评估价值。示意用价值估计和观测到的奖励构造优势信号指导策略更新。虚线表示学习信号，实线表示交互。",
+  "diagram": {
+    "nodes": [
+      {"id":"obs","label":"观测","color":"blue","x":7,"y":5},
+      {"id":"actor","label":"策略网络","color":"purple","x":93,"y":5},
+      {"id":"critic","label":"价值网络","color":"green","x":7,"y":52},
+      {"id":"env","label":"环境","color":"blue","x":93,"y":52},
+      {"id":"adv","label":"优势估计","color":"orange","x":45,"y":96}
+    ],
+    "edges": [
+      {"id":"obs-actor","from":"obs","to":"actor"},
+      {"id":"obs-critic","from":"obs","to":"critic"},
+      {"id":"actor-env","from":"actor","to":"env","label":"动作"},
+      {"id":"env-adv","from":"env","to":"adv","label":"奖励与转移"},
+      {"id":"critic-adv","from":"critic","to":"adv","label":"估值"},
+      {"id":"adv-actor","from":"adv","to":"actor","label":"更新策略","dashed":true,"color":"orange","bend":-0.1}
+    ]
+  }
+}

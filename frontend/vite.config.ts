@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
-import { copyFileSync, cpSync, createReadStream, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, readdirSync, createReadStream, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
 import type { Catalog, Chapter } from './src/schema'
 import { makePages } from './lessons/generate.mjs'
@@ -104,7 +104,18 @@ return {
     writeBundle(options) {
       const {index,files,manifests}=library(fixtures)
       const pub=resolve(root,'frontend/public')
-      cpSync(pub,options.dir!,{recursive:true,filter:file=>resolve(file)!==resolve(pub,'pages')})
+      // Overwrite assets in place. On Windows fs.cpSync can try to unlink
+      // an existing destination before writing it on the next build.
+      function copyAssets(src:string,dest:string) {
+        mkdirSync(dest,{recursive:true})
+        for(const item of readdirSync(src,{withFileTypes:true})){
+          if(src===pub && item.name==='pages')continue
+          const from=resolve(src,item.name), to=resolve(dest,item.name)
+          if(item.isDirectory())copyAssets(from,to)
+          else if(item.isFile())copyFileSync(from,to)
+        }
+      }
+      copyAssets(pub,options.dir!)
       for(const [url,contents] of manifests){
         const file=resolve(options.dir!,'pages',url)
         mkdirSync(dirname(file),{recursive:true})

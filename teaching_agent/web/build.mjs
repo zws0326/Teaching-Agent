@@ -31,30 +31,6 @@ await build({
     transformIndexHtml(html) {
       return html.replace('<title>课程阅读</title>', '<title>Teaching Agent</title>')
     },
-    closeBundle() {
-      if(!bundled)return
-      const folder=resolve(here,'../courses')
-      const catalog=resolve(outDir,'library/catalog.json')
-      const collection=JSON.parse(readFileSync(catalog,'utf8'))
-      for(const name of readdirSync(folder).filter(n=>n.endsWith('.json'))){
-        const {id,title,chapters}=JSON.parse(readFileSync(resolve(folder,name),'utf8'))
-        if(collection.courses.some(book=>book.id===id))throw Error('Duplicate book')
-        const entries=chapters.map(chapter=>{
-          const revision=String(chapter.revision)
-          const segments=[id,chapter.id,revision]
-          if(!segments.every(s=>typeof s==='string'&&encodeURIComponent(s)===s&&s&&s!=='.'&&s!=='..'))throw Error('Invalid course path')
-          const file=segments.join('/')+'.json'
-          const pages=makePages(id,chapter.id,revision,chapter)
-          for(const [sub,body] of [['library',chapter],['pages',pages]]){
-            mkdirSync(resolve(outDir,sub,id,chapter.id),{recursive:true})
-            writeFileSync(resolve(outDir,sub,file),JSON.stringify(body))
-          }
-          return {id:chapter.id,title:chapter.title,revision,file}
-        })
-        collection.courses.push({id,title,chapters:entries})
-      }
-      writeFileSync(catalog,JSON.stringify(collection))
-    },
     generateBundle(_options, files) {
       const ids = Object.values(files).flatMap(file => Object.keys(file.modules || {}))
       if (!ids.some(path => path.endsWith('/web/Board.tsx')) || ids.some(path => path.endsWith('/teaching/session.ts'))) {
@@ -63,3 +39,29 @@ await build({
     }
   }]
 })
+
+// closeBundle can also run on teardown after a failed or partial build.
+// Append the bundled courses exactly once, after Vite wrote the base catalog.
+if (bundled) {
+  const folder=resolve(here,'../courses')
+  const catalog=resolve(outDir,'library/catalog.json')
+  const collection=JSON.parse(readFileSync(catalog,'utf8'))
+  for(const name of readdirSync(folder).filter(n=>n.endsWith('.json'))){
+    const {id,title,chapters}=JSON.parse(readFileSync(resolve(folder,name),'utf8'))
+    if(collection.courses.some(book=>book.id===id))throw Error('Duplicate book')
+    const entries=chapters.map(chapter=>{
+      const revision=String(chapter.revision)
+      const segments=[id,chapter.id,revision]
+      if(!segments.every(s=>typeof s==='string'&&encodeURIComponent(s)===s&&s&&s!=='.'&&s!=='..'))throw Error('Invalid course path')
+      const file=segments.join('/')+'.json'
+      const pages=makePages(id,chapter.id,revision,chapter)
+      for(const [sub,body] of [['library',chapter],['pages',pages]]){
+        mkdirSync(resolve(outDir,sub,id,chapter.id),{recursive:true})
+        writeFileSync(resolve(outDir,sub,file),JSON.stringify(body))
+      }
+      return {id:chapter.id,title:chapter.title,revision,file}
+    })
+    collection.courses.push({id,title,chapters:entries})
+  }
+  writeFileSync(catalog,JSON.stringify(collection))
+}

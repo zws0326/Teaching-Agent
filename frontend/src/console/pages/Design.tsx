@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
 import { App, Button, Segmented, Select, Tag } from 'antd'
 import { Plus } from 'lucide-react'
-import { CLASSES, COURSES, INITIAL_TASKS, LESSONS } from './data'
-import type { AssignmentTask, TaskStatus, TaskType } from './types'
-import { TASK_STATUS_META, TASK_TYPE_META } from './types'
-import TaskModal, { type TaskPayload } from './TaskModal'
+import { INITIAL_TASKS } from '../data'
+import type { AssignmentTask, TaskStatus, TaskType } from '../types'
+import { TASK_STATUS_META, TASK_TYPE_META } from '../types'
+import TaskModal from '../TaskModal'
+import type { TaskPayload } from '../TaskModal'
+import { courseTitle, lessonLabel, classTitle } from '../helpers'
 
 type TypeFilter = 'all' | TaskType
 type StatusFilter = 'all' | TaskStatus
@@ -35,7 +37,7 @@ function nowStamp() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
-export default function TaskBoard() {
+export default function Design() {
   const { message } = App.useApp()
   const [tasks, setTasks] = useState<AssignmentTask[]>(INITIAL_TASKS)
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
@@ -52,10 +54,6 @@ export default function TaskBoard() {
       ),
     [tasks, typeFilter, statusFilter],
   )
-
-  const courseTitle = (id: string) => COURSES.find((c) => c.id === id)?.title ?? id
-  const lesson = (id: string | null) => LESSONS.find((l) => l.id === id) ?? null
-  const classTitle = (id: string) => CLASSES.find((c) => c.id === id)?.title ?? id
 
   function openCreate() {
     setEditing(null)
@@ -98,10 +96,10 @@ export default function TaskBoard() {
 
   return (
     <section>
-      <div className="ab-board-head">
+      <div className="ab-page-head">
         <div>
-          <h1 className="ab-board-title">任务下发</h1>
-          <div className="ab-board-sub">为数字经济 1 班分发知识学习、练习尝试与应用创作任务</div>
+          <h1 className="ab-page-title">教学设计</h1>
+          <div className="ab-page-sub">为数字经济 1 班分发知识学习、练习尝试与应用创作任务</div>
         </div>
         <Button type="primary" icon={<Plus size={16} />} onClick={openCreate}>
           新建任务
@@ -124,7 +122,6 @@ export default function TaskBoard() {
         <div className="ab-task-list">
           {visible.map((task) => {
             const bound = TASK_TYPE_META[task.type].lessonBound
-            const currentLesson = lesson(task.lessonId)
             return (
               <article key={task.id} className="ab-card">
                 <div className="ab-card-top">
@@ -141,7 +138,7 @@ export default function TaskBoard() {
                   <span><b>课程</b>{courseTitle(task.courseId)}</span>
                   <span>
                     <b>课节</b>
-                    {bound && currentLesson ? `第 ${currentLesson.index} 课 · ${currentLesson.title}` : '不按课节标明'}
+                    {bound ? lessonLabel(task.lessonId) : '不按课节标明'}
                   </span>
                   <span><b>班级</b>{classTitle(task.classId)}</span>
                   <span><b>截止时间</b>{task.deadline ?? '未设置'}</span>

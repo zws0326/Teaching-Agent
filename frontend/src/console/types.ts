@@ -44,3 +44,60 @@ export const TASK_STATUS_META: Record<TaskStatus, { label: string }> = {
   draft: { label: '草稿' },
   revoked: { label: '已撤回' },
 }
+
+export interface Student {
+  id: string
+  name: string
+}
+
+export type ResourceKind = '课件' | '视频' | '文档'
+
+export interface ResourceItem {
+  id: string
+  title: string
+  kind: ResourceKind
+  courseId: string
+  lessonId: string | null
+  updatedAt: string
+  size: string
+}
+
+export type SubmissionStatus = 'pending' | 'reviewed'
+
+export interface Submission {
+  id: string
+  studentId: string
+  taskId: string
+  submittedAt: string
+  duration: string
+  status: SubmissionStatus
+  score: number | null
+  comment: string
+}
+
+export interface GradeRow {
+  studentId: string
+  knowledge: number | null
+  practice: number | null
+  creation: number | null
+  average: number | null
+}
+
+export type ReportStepState = 'done' | 'todo'
+
+export interface ReportStep {
+  key: string
+  label: string
+  caption: string
+  state: ReportStepState
+}
+
+export interface ReportCard {
+  id: string
+  title: string
+  courseTitle: string
+  lesson: string
+  version: string
+  tag: string
+  steps: ReportStep[]
+}

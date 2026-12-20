@@ -1,42 +1,67 @@
-import { useState } from 'react'
+import { useState, type ComponentType } from 'react'
 import { Segmented } from 'antd'
 import {
   BookOpen,
-  BookCopy,
   Building2,
+  ChartColumn,
   ChartLine,
   ChevronRight,
   ClipboardCheck,
-  LayoutDashboard,
+  LayoutGrid,
   Medal,
   PencilLine,
   Presentation,
   Settings,
+  Sparkle,
 } from 'lucide-react'
-import TaskBoard from './TaskBoard'
+import Overview from './pages/Overview'
+import Resources from './pages/Resources'
+import Design from './pages/Design'
+import Review from './pages/Review'
+import Feedback from './pages/Feedback'
+import Grades from './pages/Grades'
+import Report from './pages/Report'
+import SettingsPage from './pages/Settings'
 import './console.css'
 
-const MENUS_TOP = [
-  { key: 'overview', label: '课堂概览', icon: LayoutDashboard },
-  { key: 'resources', label: '教学资源', icon: BookCopy },
+type MenuKey = 'overview' | 'resources' | 'design' | 'review' | 'feedback' | 'grades' | 'report' | 'settings'
+
+const MENUS_TOP: { key: MenuKey; label: string; icon: typeof LayoutGrid }[] = [
+  { key: 'overview', label: '课堂概览', icon: LayoutGrid },
+  { key: 'resources', label: '教学资源', icon: ChartColumn },
   { key: 'design', label: '教学设计', icon: PencilLine },
 ]
 
-const MENUS_MID = [
+const MENUS_MID: { key: MenuKey; label: string; icon: typeof LayoutGrid }[] = [
   { key: 'review', label: '实验批阅', icon: ClipboardCheck },
   { key: 'feedback', label: '实验讲评', icon: Presentation },
   { key: 'grades', label: '成绩管理', icon: Medal },
   { key: 'report', label: '学情报告', icon: ChartLine },
 ]
 
+const PAGES: Record<MenuKey, ComponentType> = {
+  overview: Overview,
+  resources: Resources,
+  design: Design,
+  review: Review,
+  feedback: Feedback,
+  grades: Grades,
+  report: Report,
+  settings: SettingsPage,
+}
+
 export default function Console() {
-  const [active, setActive] = useState('design')
+  const [active, setActive] = useState<MenuKey>('overview')
+  const ActivePage = PAGES[active]
 
   return (
     <div className="ai-box">
       <aside className="ab-sidebar">
         <div className="ab-brand">
-          <span className="ab-brand-mark"><BookOpen size={21} /></span>
+          <span className="ab-brand-mark">
+            <BookOpen size={21} />
+            <Sparkle size={11} className="ab-brand-sparkle" />
+          </span>
           <span className="ab-brand-name">AIBox</span>
           <span className="ab-brand-divider" />
           <span className="ab-brand-role">教师端</span>
@@ -83,7 +108,7 @@ export default function Console() {
       <div className="ab-body">
         <header className="ab-topbar">
           <div className="ab-crumb">
-            <Building2 size={16} />
+            <Building2 size={16} className="ab-crumb-icon" />
             江城大学经济管理学院
             <ChevronRight size={16} />
             <span className="ab-crumb-current">数字经济 1 班</span>
@@ -96,7 +121,7 @@ export default function Console() {
         </header>
 
         <main className="ab-main">
-          <TaskBoard />
+          <ActivePage />
         </main>
       </div>
     </div>

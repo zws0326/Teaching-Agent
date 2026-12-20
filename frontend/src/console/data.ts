@@ -1,4 +1,14 @@
-import type { AssignmentTask, ClassGroup, Course, Lesson } from './types'
+import type {
+  AssignmentTask,
+  ClassGroup,
+  Course,
+  GradeRow,
+  Lesson,
+  ReportCard,
+  ResourceItem,
+  Student,
+  Submission,
+} from './types'
 
 export const COURSES: Course[] = [
   { id: 'c1', title: '数字经济与智能体实训' },
@@ -17,6 +27,77 @@ export const LESSONS: Lesson[] = [
 ]
 
 export const MATERIAL_POOL = ['课件 PPT', '讲解视频', '阅读文档', '数据集素材', '代码示例']
+
+export const STUDENTS: Student[] = [
+  { id: 's1', name: '李明' },
+  { id: 's2', name: '王芳' },
+  { id: 's3', name: '张伟' },
+  { id: 's4', name: '刘洋' },
+  { id: 's5', name: '陈静' },
+  { id: 's6', name: '杨帆' },
+  { id: 's7', name: '赵磊' },
+  { id: 's8', name: '周敏' },
+]
+
+export const RESOURCES: ResourceItem[] = [
+  { id: 'r1', title: '提示词与上下文 · 课件 PPT', kind: '课件', courseId: 'c1', lessonId: 'l2', updatedAt: '2026-12-19 18:20', size: '4.2 MB' },
+  { id: 'r2', title: '提示词工程讲解视频', kind: '视频', courseId: 'c1', lessonId: 'l2', updatedAt: '2026-12-19 18:05', size: '86.5 MB' },
+  { id: 'r3', title: 'RAG 知识库智能体 · 讲义', kind: '文档', courseId: 'c1', lessonId: 'l3', updatedAt: '2026-12-18 15:40', size: '1.8 MB' },
+  { id: 'r4', title: '知识库检索代码示例', kind: '文档', courseId: 'c1', lessonId: 'l3', updatedAt: '2026-12-18 15:12', size: '320 KB' },
+  { id: 'r5', title: 'AI 与计算思维 · 阅读文档', kind: '文档', courseId: 'c2', lessonId: 'l4', updatedAt: '2026-12-17 09:30', size: '960 KB' },
+  { id: 'r6', title: '通识基础导学视频', kind: '视频', courseId: 'c2', lessonId: 'l4', updatedAt: '2026-12-16 20:11', size: '54.0 MB' },
+]
+
+export const SUBMISSIONS: Submission[] = [
+  { id: 'sb1', studentId: 's1', taskId: 't2', submittedAt: '2026-12-20 09:12', duration: '35 分钟', status: 'pending', score: null, comment: '' },
+  { id: 'sb2', studentId: 's2', taskId: 't2', submittedAt: '2026-12-20 09:48', duration: '42 分钟', status: 'pending', score: null, comment: '' },
+  { id: 'sb3', studentId: 's3', taskId: 't1', submittedAt: '2026-12-19 21:03', duration: '28 分钟', status: 'reviewed', score: 92, comment: '上下文补充完整，回答准确，可作为范例。' },
+  { id: 'sb4', studentId: 's4', taskId: 't1', submittedAt: '2026-12-19 20:41', duration: '31 分钟', status: 'reviewed', score: 85, comment: '基本达标，注意补充提示词中的约束条件。' },
+  { id: 'sb5', studentId: 's5', taskId: 't4', submittedAt: '2026-12-19 18:26', duration: '2 小时 10 分', status: 'pending', score: null, comment: '' },
+  { id: 'sb6', studentId: 's6', taskId: 't4', submittedAt: '2026-12-19 17:55', duration: '1 小时 48 分', status: 'reviewed', score: 88, comment: '方案清晰，作品完成度较高，可继续打磨交互细节。' },
+]
+
+export const GRADES: GradeRow[] = [
+  { studentId: 's1', knowledge: 90, practice: 86, creation: null, average: 88 },
+  { studentId: 's2', knowledge: 88, practice: 91, creation: 84, average: 88 },
+  { studentId: 's3', knowledge: 92, practice: 79, creation: 87, average: 86 },
+  { studentId: 's4', knowledge: 85, practice: 82, creation: null, average: 84 },
+  { studentId: 's5', knowledge: 78, practice: null, creation: 81, average: 80 },
+  { studentId: 's6', knowledge: 91, practice: 88, creation: 88, average: 89 },
+  { studentId: 's7', knowledge: 83, practice: 80, creation: null, average: 82 },
+  { studentId: 's8', knowledge: 87, practice: 84, creation: 85, average: 85 },
+]
+
+export const REPORT_CARDS: ReportCard[] = [
+  {
+    id: 'rp1',
+    title: 'RAG 知识库智能体',
+    courseTitle: '数字经济与智能体实训',
+    lesson: '第 6 课',
+    version: 'V1',
+    tag: '待学习',
+    steps: [
+      { key: 'publish', label: '发布课节', caption: '已发布 V1', state: 'done' },
+      { key: 'progress', label: '学习进度', caption: '待学习', state: 'todo' },
+      { key: 'submit', label: '实验提交', caption: '待提交', state: 'todo' },
+      { key: 'feedback', label: '教师反馈', caption: '等待提交', state: 'todo' },
+    ],
+  },
+  {
+    id: 'rp2',
+    title: '提示词与上下文',
+    courseTitle: '数字经济与智能体实训',
+    lesson: '第 2 课',
+    version: 'V1',
+    tag: '进行中',
+    steps: [
+      { key: 'publish', label: '发布课节', caption: '已发布 V1', state: 'done' },
+      { key: 'progress', label: '学习进度', caption: '68%', state: 'done' },
+      { key: 'submit', label: '实验提交', caption: '待提交', state: 'todo' },
+      { key: 'feedback', label: '教师反馈', caption: '等待提交', state: 'todo' },
+    ],
+  },
+]
 
 export const INITIAL_TASKS: AssignmentTask[] = [
   {

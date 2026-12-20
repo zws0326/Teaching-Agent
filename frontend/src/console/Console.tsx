@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from 'react'
-import { Segmented } from 'antd'
+import { Input, Segmented } from 'antd'
 import {
+  Bell,
   BookOpen,
   Building2,
   ChartColumn,
@@ -11,6 +12,7 @@ import {
   Medal,
   PencilLine,
   Presentation,
+  Search,
   Settings,
   Sparkle,
   Users,
@@ -30,19 +32,37 @@ import './console.css'
 
 type MenuKey = 'overview' | 'resources' | 'design' | 'members' | 'review' | 'feedback' | 'grades' | 'quota' | 'report' | 'settings'
 
-const MENUS_TOP: { key: MenuKey; label: string; icon: typeof LayoutGrid }[] = [
-  { key: 'overview', label: '课堂概览', icon: LayoutGrid },
-  { key: 'resources', label: '教学资源', icon: ChartColumn },
-  { key: 'design', label: '教学设计', icon: PencilLine },
-  { key: 'members', label: '班级成员', icon: Users },
-]
+interface MenuItem {
+  key: MenuKey
+  label: string
+  icon: typeof LayoutGrid
+}
 
-const MENUS_MID: { key: MenuKey; label: string; icon: typeof LayoutGrid }[] = [
-  { key: 'review', label: '实验批阅', icon: ClipboardCheck },
-  { key: 'feedback', label: '实验讲评', icon: Presentation },
-  { key: 'grades', label: '成绩管理', icon: Medal },
-  { key: 'quota', label: '额度用量', icon: Wallet },
-  { key: 'report', label: '学情报告', icon: ChartLine },
+interface MenuGroup {
+  label: string
+  items: MenuItem[]
+}
+
+const MENU_GROUPS: MenuGroup[] = [
+  {
+    label: '教学管理',
+    items: [
+      { key: 'overview', label: '课堂概览', icon: LayoutGrid },
+      { key: 'resources', label: '教学资源', icon: ChartColumn },
+      { key: 'design', label: '教学设计', icon: PencilLine },
+      { key: 'members', label: '班级成员', icon: Users },
+    ],
+  },
+  {
+    label: '教学反馈',
+    items: [
+      { key: 'review', label: '实验批阅', icon: ClipboardCheck },
+      { key: 'feedback', label: '实验讲评', icon: Presentation },
+      { key: 'grades', label: '成绩管理', icon: Medal },
+      { key: 'quota', label: '额度用量', icon: Wallet },
+      { key: 'report', label: '学情报告', icon: ChartLine },
+    ],
+  },
 ]
 
 const PAGES: Record<MenuKey, ComponentType> = {
@@ -75,30 +95,21 @@ export default function Console() {
           <span className="ab-brand-role">教师端</span>
         </div>
 
-        {MENUS_TOP.map((menu) => (
-          <button
-            key={menu.key}
-            className="ab-menu-item"
-            data-active={active === menu.key}
-            onClick={() => setActive(menu.key)}
-          >
-            <menu.icon size={19} />
-            {menu.label}
-          </button>
-        ))}
-
-        <div className="ab-menu-divider" />
-
-        {MENUS_MID.map((menu) => (
-          <button
-            key={menu.key}
-            className="ab-menu-item"
-            data-active={active === menu.key}
-            onClick={() => setActive(menu.key)}
-          >
-            <menu.icon size={19} />
-            {menu.label}
-          </button>
+        {MENU_GROUPS.map((group) => (
+          <div key={group.label}>
+            <div className="ab-group-label">{group.label}</div>
+            {group.items.map((menu) => (
+              <button
+                key={menu.key}
+                className="ab-menu-item"
+                data-active={active === menu.key}
+                onClick={() => setActive(menu.key)}
+              >
+                <menu.icon size={18} />
+                {menu.label}
+              </button>
+            ))}
+          </div>
         ))}
 
         <div className="ab-menu-divider" />
@@ -108,7 +119,7 @@ export default function Console() {
           data-active={active === 'settings'}
           onClick={() => setActive('settings')}
         >
-          <Settings size={19} />
+          <Settings size={18} />
           课程设置
         </button>
       </aside>
@@ -122,9 +133,25 @@ export default function Console() {
             <span className="ab-crumb-current">数字经济 1 班</span>
           </div>
           <div className="ab-topbar-right">
+            <Input
+              className="ab-topbar-search"
+              allowClear
+              prefix={<Search size={15} />}
+              placeholder="搜索任务、学生或资源"
+            />
+            <span className="ab-topbar-action" title="通知">
+              <Bell size={18} />
+              <span className="ab-topbar-action-dot" />
+            </span>
             <span className="ab-sample"><span className="ab-sample-dot" />示例数据</span>
             <Segmented options={['教师', '学生']} value="教师" />
-            <span className="ab-avatar">陈</span>
+            <div className="ab-avatar-wrap">
+              <span className="ab-avatar">陈</span>
+              <div>
+                <div className="ab-avatar-name">陈老师</div>
+                <div className="ab-avatar-role">任课教师</div>
+              </div>
+            </div>
           </div>
         </header>
 

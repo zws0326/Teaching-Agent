@@ -55,7 +55,7 @@ export default function Resources() {
         {visible.map((item) => {
           const Icon = KIND_ICON[item.kind]
           return (
-            <div key={item.id} className="ab-card ab-resource-row">
+            <div key={item.id} className="ab-card ab-card-hover ab-resource-row">
               <span className="ab-resource-icon"><Icon size={20} /></span>
               <div className="ab-resource-main">
                 <div className="ab-card-title">{item.title}</div>

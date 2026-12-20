@@ -123,7 +123,7 @@ export default function Design() {
           {visible.map((task) => {
             const bound = TASK_TYPE_META[task.type].lessonBound
             return (
-              <article key={task.id} className="ab-card">
+              <article key={task.id} className="ab-card ab-card-hover">
                 <div className="ab-card-top">
                   <span className="ab-card-title">{task.title}</span>
                   <span>

@@ -17,7 +17,7 @@ export default function Feedback() {
 
       <div className="ab-task-list">
         {SUBMISSIONS.map((item) => (
-          <article key={item.id} className="ab-card">
+          <article key={item.id} className="ab-card ab-card-hover">
             <div className="ab-card-top">
               <div>
                 <div className="ab-card-title">{taskTitle(item.taskId)}</div>

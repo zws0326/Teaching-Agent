@@ -13,6 +13,8 @@ import {
   Presentation,
   Settings,
   Sparkle,
+  Users,
+  Wallet,
 } from 'lucide-react'
 import Overview from './pages/Overview'
 import Resources from './pages/Resources'
@@ -22,20 +24,24 @@ import Feedback from './pages/Feedback'
 import Grades from './pages/Grades'
 import Report from './pages/Report'
 import SettingsPage from './pages/Settings'
+import Quota from './pages/Quota'
+import Members from './pages/Members'
 import './console.css'
 
-type MenuKey = 'overview' | 'resources' | 'design' | 'review' | 'feedback' | 'grades' | 'report' | 'settings'
+type MenuKey = 'overview' | 'resources' | 'design' | 'members' | 'review' | 'feedback' | 'grades' | 'quota' | 'report' | 'settings'
 
 const MENUS_TOP: { key: MenuKey; label: string; icon: typeof LayoutGrid }[] = [
   { key: 'overview', label: '课堂概览', icon: LayoutGrid },
   { key: 'resources', label: '教学资源', icon: ChartColumn },
   { key: 'design', label: '教学设计', icon: PencilLine },
+  { key: 'members', label: '班级成员', icon: Users },
 ]
 
 const MENUS_MID: { key: MenuKey; label: string; icon: typeof LayoutGrid }[] = [
   { key: 'review', label: '实验批阅', icon: ClipboardCheck },
   { key: 'feedback', label: '实验讲评', icon: Presentation },
   { key: 'grades', label: '成绩管理', icon: Medal },
+  { key: 'quota', label: '额度用量', icon: Wallet },
   { key: 'report', label: '学情报告', icon: ChartLine },
 ]
 
@@ -43,9 +49,11 @@ const PAGES: Record<MenuKey, ComponentType> = {
   overview: Overview,
   resources: Resources,
   design: Design,
+  members: Members,
   review: Review,
   feedback: Feedback,
   grades: Grades,
+  quota: Quota,
   report: Report,
   settings: SettingsPage,
 }

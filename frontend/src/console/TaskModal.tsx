@@ -23,6 +23,7 @@ interface FormValues {
   deadline: Dayjs | null
   materials: string[]
   description: string
+  required: boolean
 }
 
 const TYPE_OPTIONS = (Object.keys(TASK_TYPE_META) as TaskType[]).map((value) => ({
@@ -47,6 +48,7 @@ export default function TaskModal({ open, initial, onCancel, onSubmit }: TaskMod
         deadline: initial.deadline ? dayjs(initial.deadline, 'YYYY-MM-DD HH:mm') : null,
         materials: initial.materials,
         description: initial.description,
+        required: initial.required,
       })
     } else {
       form.resetFields()
@@ -57,6 +59,7 @@ export default function TaskModal({ open, initial, onCancel, onSubmit }: TaskMod
         classId: CLASSES[0].id,
         materials: [],
         deadline: null,
+        required: true,
       })
     }
   }, [open, initial, form])
@@ -74,6 +77,7 @@ export default function TaskModal({ open, initial, onCancel, onSubmit }: TaskMod
       deadline: values.deadline ? values.deadline.format('YYYY-MM-DD HH:mm') : null,
       description: values.description.trim(),
       materials: values.materials,
+      required: values.required,
     })
   }
 
@@ -133,6 +137,16 @@ export default function TaskModal({ open, initial, onCancel, onSubmit }: TaskMod
 
         <Form.Item label="截止时间" name="deadline">
           <DatePicker showTime format="YYYY-MM-DD HH:mm" style={{ width: '100%' }} />
+        </Form.Item>
+
+        <Form.Item label="任务要求" name="required">
+          <Radio.Group
+            options={[
+              { value: true, label: '必做' },
+              { value: false, label: '选做' },
+            ]}
+            optionType="button"
+          />
         </Form.Item>
 
         <Form.Item label="学习资料" name="materials">

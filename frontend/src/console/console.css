@@ -10,18 +10,21 @@ body {
 }
 
 :root {
-  --ab-green-900: #143e31;
-  --ab-green-700: #165b46;
-  --ab-green-600: #1f6b54;
-  --ab-green-100: #e1f0e7;
-  --ab-green-50: #f0f6f2;
-  --ab-sidebar-bg: #f5f7f4;
+  /* 藏青 + 青蓝品牌色系（取自正式方案图） */
+  --ab-navy: #143956;
+  --ab-navy-900: #182f40;
+  --ab-blue: #245980;
+  --ab-teal: #106c6a;
+  --ab-teal-50: #eef7f5;
+  --ab-blue-100: #e9f1f8;
+  --ab-blue-50: #f0f5fa;
+  --ab-sidebar-bg: #f0f5fa;
   --ab-page-bg: #ffffff;
-  --ab-text: #1f2a26;
-  --ab-text-muted: #66766d;
-  --ab-text-faint: #8a978f;
-  --ab-rule: #e3e9e4;
-  --ab-card-border: #e7edea;
+  --ab-text: #182f40;
+  --ab-text-muted: #455f70;
+  --ab-text-faint: #849dac;
+  --ab-rule: #d8e3ec;
+  --ab-card-border: #e2ebf2;
   --ab-amber: #d99a2b;
   --ab-radius: 14px;
 }
@@ -56,8 +59,8 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: var(--ab-green-700);
-  color: #eaf3ee;
+  background: var(--ab-navy);
+  color: var(--ab-blue-100);
   display: grid;
   place-items: center;
   flex: none;
@@ -74,7 +77,7 @@ body {
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--ab-green-900);
+  color: var(--ab-navy-900);
 }
 
 .ab-brand-divider {
@@ -105,7 +108,7 @@ body {
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: #5a6b62;
+  color: var(--ab-text-muted);
   font-size: 15px;
   cursor: pointer;
   text-align: left;
@@ -118,12 +121,12 @@ body {
 }
 
 .ab-menu-item:hover {
-  background: var(--ab-green-50);
+  background: var(--ab-blue-50);
 }
 
 .ab-menu-item[data-active="true"] {
-  background: var(--ab-green-100);
-  color: var(--ab-green-700);
+  background: var(--ab-blue-100);
+  color: var(--ab-navy);
   font-weight: 600;
 }
 
@@ -300,8 +303,8 @@ body {
 }
 
 .ab-material {
-  background: var(--ab-green-50);
-  color: var(--ab-green-700);
+  background: var(--ab-blue-50);
+  color: var(--ab-blue);
   border-radius: 8px;
   padding: 3px 11px;
   font-size: 13px;
@@ -318,6 +321,38 @@ body {
   padding: 60px 0;
   text-align: center;
   color: var(--ab-text-faint);
+}
+
+/* ---------- 必做 / 选做标记 ---------- */
+.ab-tag-required {
+  background: var(--ab-blue-100);
+  color: var(--ab-navy);
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ab-tag-optional {
+  background: var(--ab-blue-50);
+  color: var(--ab-text-muted);
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+
+.ab-version-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ab-version-chip {
+  background: var(--ab-teal-50);
+  color: var(--ab-teal);
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 13px;
 }
 
 /* ---------- 弹窗表单 ---------- */
@@ -354,8 +389,8 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: var(--ab-green-50);
-  color: var(--ab-green-700);
+  background: var(--ab-blue-50);
+  color: var(--ab-navy);
   display: grid;
   place-items: center;
   flex: none;
@@ -399,20 +434,20 @@ body {
   flex: 1;
   height: 8px;
   border-radius: 999px;
-  background: var(--ab-green-50);
+  background: var(--ab-blue-50);
   overflow: hidden;
 }
 
 .ab-progress-bar {
   height: 100%;
   border-radius: 999px;
-  background: var(--ab-green-600);
+  background: var(--ab-blue);
 }
 
 .ab-progress-value {
   font-size: 14px;
   font-weight: 600;
-  color: var(--ab-green-700);
+  color: var(--ab-navy);
 }
 
 .ab-activity-list {
@@ -436,7 +471,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ab-green-600);
+  background: var(--ab-blue);
   flex: none;
 }
 
@@ -462,8 +497,8 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: var(--ab-green-50);
-  color: var(--ab-green-700);
+  background: var(--ab-blue-50);
+  color: var(--ab-navy);
   display: grid;
   place-items: center;
   flex: none;
@@ -497,7 +532,7 @@ body {
   gap: 10px;
   padding: 12px 14px;
   border-radius: 10px;
-  background: var(--ab-green-50);
+  background: var(--ab-blue-50);
   color: var(--ab-text-muted);
   font-size: 14px;
   line-height: 1.7;
@@ -506,7 +541,7 @@ body {
 .ab-feedback-comment svg {
   flex: none;
   margin-top: 3px;
-  color: var(--ab-green-700);
+  color: var(--ab-navy);
 }
 
 /* ---------- 学情报告进度条 ---------- */
@@ -537,7 +572,7 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--ab-green-50);
+  background: var(--ab-blue-50);
   color: var(--ab-text-faint);
   border: 1px solid var(--ab-rule);
   display: grid;
@@ -548,8 +583,8 @@ body {
 }
 
 .ab-step-done {
-  background: var(--ab-green-700);
-  border-color: var(--ab-green-700);
+  background: var(--ab-navy);
+  border-color: var(--ab-navy);
   color: #ffffff;
 }
 
@@ -561,7 +596,7 @@ body {
 }
 
 .ab-line-done {
-  background: var(--ab-green-100);
+  background: var(--ab-blue-100);
 }
 
 .ab-step-label {
@@ -613,4 +648,26 @@ body {
   margin-top: 3px;
   font-size: 13px;
   color: var(--ab-text-muted);
+}
+
+/* ---------- 额度用量 ---------- */
+.ab-quota-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ab-quota-bar {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ab-quota-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ab-text-muted);
+  line-height: 1.7;
 }

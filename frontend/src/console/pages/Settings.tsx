@@ -11,7 +11,7 @@ const columns: ColumnsType<Lesson> = [
   {
     title: '状态',
     dataIndex: 'id',
-    render: () => <Tag color="green">已启用</Tag>,
+    render: () => <Tag color="blue">已启用</Tag>,
   },
   {
     title: '操作',

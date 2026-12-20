@@ -44,7 +44,7 @@ export default function Report() {
           <article key={card.id} className="ab-card ab-report-card">
             <div className="ab-card-top">
               <span className="ab-card-title">{card.title}</span>
-              <Tag color="green">{card.tag}</Tag>
+              <Tag color="blue">{card.tag}</Tag>
             </div>
             <div className="ab-card-meta">
               {card.courseTitle} · {card.lesson} · {card.version}

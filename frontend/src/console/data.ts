@@ -1,9 +1,11 @@
 import type {
   AssignmentTask,
   ClassGroup,
+  ClassMember,
   Course,
   GradeRow,
   Lesson,
+  QuotaRecord,
   ReportCard,
   ResourceItem,
   Student,
@@ -29,14 +31,25 @@ export const LESSONS: Lesson[] = [
 export const MATERIAL_POOL = ['课件 PPT', '讲解视频', '阅读文档', '数据集素材', '代码示例']
 
 export const STUDENTS: Student[] = [
-  { id: 's1', name: '李明' },
-  { id: 's2', name: '王芳' },
-  { id: 's3', name: '张伟' },
-  { id: 's4', name: '刘洋' },
-  { id: 's5', name: '陈静' },
-  { id: 's6', name: '杨帆' },
-  { id: 's7', name: '赵磊' },
-  { id: 's8', name: '周敏' },
+  { id: 's1', name: '李明', studentNo: '20230101' },
+  { id: 's2', name: '王芳', studentNo: '20230102' },
+  { id: 's3', name: '张伟', studentNo: '20230103' },
+  { id: 's4', name: '刘洋', studentNo: '20230104' },
+  { id: 's5', name: '陈静', studentNo: '20230105' },
+  { id: 's6', name: '杨帆', studentNo: '20230106' },
+  { id: 's7', name: '赵磊', studentNo: '20230107' },
+  { id: 's8', name: '周敏', studentNo: '20230108' },
+]
+
+export const CLASS_MEMBERS: ClassMember[] = [
+  { id: 'm1', studentId: 's1', role: '学生', joinedAt: '2026-02-18', active: true },
+  { id: 'm2', studentId: 's2', role: '学生', joinedAt: '2026-02-18', active: true },
+  { id: 'm3', studentId: 's3', role: '学生', joinedAt: '2026-02-18', active: true },
+  { id: 'm4', studentId: 's4', role: '学生', joinedAt: '2026-02-18', active: true },
+  { id: 'm5', studentId: 's5', role: '学生', joinedAt: '2026-02-19', active: true },
+  { id: 'm6', studentId: 's6', role: '学生', joinedAt: '2026-02-19', active: true },
+  { id: 'm7', studentId: 's7', role: '学生', joinedAt: '2026-02-20', active: false },
+  { id: 'm8', studentId: 's8', role: '学生', joinedAt: '2026-02-20', active: true },
 ]
 
 export const RESOURCES: ResourceItem[] = [
@@ -49,12 +62,12 @@ export const RESOURCES: ResourceItem[] = [
 ]
 
 export const SUBMISSIONS: Submission[] = [
-  { id: 'sb1', studentId: 's1', taskId: 't2', submittedAt: '2026-12-20 09:12', duration: '35 分钟', status: 'pending', score: null, comment: '' },
-  { id: 'sb2', studentId: 's2', taskId: 't2', submittedAt: '2026-12-20 09:48', duration: '42 分钟', status: 'pending', score: null, comment: '' },
-  { id: 'sb3', studentId: 's3', taskId: 't1', submittedAt: '2026-12-19 21:03', duration: '28 分钟', status: 'reviewed', score: 92, comment: '上下文补充完整，回答准确，可作为范例。' },
-  { id: 'sb4', studentId: 's4', taskId: 't1', submittedAt: '2026-12-19 20:41', duration: '31 分钟', status: 'reviewed', score: 85, comment: '基本达标，注意补充提示词中的约束条件。' },
-  { id: 'sb5', studentId: 's5', taskId: 't4', submittedAt: '2026-12-19 18:26', duration: '2 小时 10 分', status: 'pending', score: null, comment: '' },
-  { id: 'sb6', studentId: 's6', taskId: 't4', submittedAt: '2026-12-19 17:55', duration: '1 小时 48 分', status: 'reviewed', score: 88, comment: '方案清晰，作品完成度较高，可继续打磨交互细节。' },
+  { id: 'sb1', studentId: 's1', taskId: 't2', submittedAt: '2026-12-20 09:12', duration: '35 分钟', status: 'pending', score: null, comment: '', versions: ['V1'] },
+  { id: 'sb2', studentId: 's2', taskId: 't2', submittedAt: '2026-12-20 09:48', duration: '42 分钟', status: 'pending', score: null, comment: '', versions: ['V1'] },
+  { id: 'sb3', studentId: 's3', taskId: 't1', submittedAt: '2026-12-19 21:03', duration: '28 分钟', status: 'reviewed', score: 92, comment: '上下文补充完整，回答准确，可作为范例。', versions: ['V1', 'V2'] },
+  { id: 'sb4', studentId: 's4', taskId: 't1', submittedAt: '2026-12-19 20:41', duration: '31 分钟', status: 'reviewed', score: 85, comment: '基本达标，注意补充提示词中的约束条件。', versions: ['V1'] },
+  { id: 'sb5', studentId: 's5', taskId: 't4', submittedAt: '2026-12-19 18:26', duration: '2 小时 10 分', status: 'pending', score: null, comment: '', versions: ['V1'] },
+  { id: 'sb6', studentId: 's6', taskId: 't4', submittedAt: '2026-12-19 17:55', duration: '1 小时 48 分', status: 'reviewed', score: 88, comment: '方案清晰，作品完成度较高，可继续打磨交互细节。', versions: ['V1', 'V2'] },
 ]
 
 export const GRADES: GradeRow[] = [
@@ -66,6 +79,14 @@ export const GRADES: GradeRow[] = [
   { studentId: 's6', knowledge: 91, practice: 88, creation: 88, average: 89 },
   { studentId: 's7', knowledge: 83, practice: 80, creation: null, average: 82 },
   { studentId: 's8', knowledge: 87, practice: 84, creation: 85, average: 85 },
+]
+
+export const QUOTA_RECORDS: QuotaRecord[] = [
+  { id: 'q1', studentId: 's1', taskTitle: '知识库检索代码小题', kind: '课堂', usedToken: 320, balanceToken: 1680, time: '2026-12-20 09:12' },
+  { id: 'q2', studentId: 's2', taskTitle: '知识库检索代码小题', kind: '课堂', usedToken: 410, balanceToken: 1590, time: '2026-12-20 09:48' },
+  { id: 'q3', studentId: null, taskTitle: '提示词与上下文课件备课', kind: '备课', usedToken: 1260, balanceToken: 3740, time: '2026-12-19 16:30' },
+  { id: 'q4', studentId: 's3', taskTitle: '提示词与上下文 · 随堂学习', kind: '课堂', usedToken: 286, balanceToken: 1714, time: '2026-12-19 21:03' },
+  { id: 'q5', studentId: 's6', taskTitle: '自选主题智能体小项目', kind: '课堂', usedToken: 530, balanceToken: 1470, time: '2026-12-19 17:55' },
 ]
 
 export const REPORT_CARDS: ReportCard[] = [
@@ -110,6 +131,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: '2026-12-25 23:59',
     description: '阅读提示词与上下文课件，完成 AI 随堂出题，答题通过后进入下一学习节点。',
     materials: ['课件 PPT', '讲解视频'],
+    required: true,
     status: 'published',
     updatedAt: '2026-12-19 18:20',
   },
@@ -123,6 +145,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: '2026-12-26 23:59',
     description: '在 Jupyter 环境完成知识库检索代码小题，提交可运行的代码与结果截图。',
     materials: ['代码示例'],
+    required: true,
     status: 'published',
     updatedAt: '2026-12-19 17:42',
   },
@@ -136,6 +159,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: null,
     description: '在 Agent 画布上搭一个 RAG 知识库智能体，完成节点连线即可提交。',
     materials: [],
+    required: false,
     status: 'draft',
     updatedAt: '2026-12-19 16:05',
   },
@@ -149,6 +173,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: '2026-12-30 23:59',
     description: '围绕自选主题完成一个智能体小项目：先提交方案设计，再实现作品，最后提交教师评价。',
     materials: ['阅读文档'],
+    required: true,
     status: 'published',
     updatedAt: '2026-12-18 20:11',
   },
@@ -162,6 +187,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: '2026-12-22 23:59',
     description: '阅读 AI 与计算思维章节，完成随堂检测题。',
     materials: ['阅读文档'],
+    required: false,
     status: 'revoked',
     updatedAt: '2026-12-17 09:30',
   },
@@ -175,6 +201,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: null,
     description: '调用知识库接口完成一次问答应用练习，记录调用过程与回答效果。',
     materials: ['代码示例', '数据集素材'],
+    required: false,
     status: 'draft',
     updatedAt: '2026-12-19 11:26',
   },
@@ -188,6 +215,7 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     deadline: null,
     description: '结合课程内容创作一个个人 AI 辅助作品，提交方案与成品供教师点评。',
     materials: [],
+    required: false,
     status: 'draft',
     updatedAt: '2026-12-19 10:02',
   },

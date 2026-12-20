@@ -29,6 +29,8 @@ export interface AssignmentTask {
   deadline: string | null
   description: string
   materials: string[]
+  /** 必做任务 / 选做任务 */
+  required: boolean
   status: TaskStatus
   updatedAt: string
 }
@@ -48,6 +50,7 @@ export const TASK_STATUS_META: Record<TaskStatus, { label: string }> = {
 export interface Student {
   id: string
   name: string
+  studentNo: string
 }
 
 export type ResourceKind = '课件' | '视频' | '文档'
@@ -73,6 +76,7 @@ export interface Submission {
   status: SubmissionStatus
   score: number | null
   comment: string
+  versions: string[]
 }
 
 export interface GradeRow {
@@ -81,6 +85,26 @@ export interface GradeRow {
   practice: number | null
   creation: number | null
   average: number | null
+}
+
+export type QuotaKind = '备课' | '课堂'
+
+export interface QuotaRecord {
+  id: string
+  studentId: string | null
+  taskTitle: string
+  kind: QuotaKind
+  usedToken: number
+  balanceToken: number
+  time: string
+}
+
+export interface ClassMember {
+  id: string
+  studentId: string
+  role: string
+  joinedAt: string
+  active: boolean
 }
 
 export type ReportStepState = 'done' | 'todo'

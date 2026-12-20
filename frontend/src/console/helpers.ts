@@ -12,6 +12,10 @@ export function studentName(id: string): string {
   return STUDENTS.find((s) => s.id === id)?.name ?? id
 }
 
+export function studentNo(id: string): string {
+  return STUDENTS.find((s) => s.id === id)?.studentNo ?? id
+}
+
 export function taskTitle(id: string): string {
   return INITIAL_TASKS.find((t) => t.id === id)?.title ?? id
 }

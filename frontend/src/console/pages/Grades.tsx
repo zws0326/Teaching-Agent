@@ -7,7 +7,7 @@ import { studentName } from '../helpers'
 
 function gradeLevel(average: number | null): { label: string; color: string } {
   if (average === null) return { label: '暂无成绩', color: 'default' }
-  if (average >= 88) return { label: '优秀', color: 'green' }
+  if (average >= 88) return { label: '优秀', color: 'geekblue' }
   if (average >= 80) return { label: '良好', color: 'blue' }
   return { label: '待提高', color: 'gold' }
 }

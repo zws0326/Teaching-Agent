@@ -28,7 +28,7 @@ export default function Feedback() {
                 </div>
               </div>
               {item.score !== null && (
-                <Tag color="green" icon={<Star size={12} />}>{item.score} 分</Tag>
+                <Tag color="blue" icon={<Star size={12} />}>{item.score} 分</Tag>
               )}
             </div>
 

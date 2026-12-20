@@ -26,7 +26,7 @@ const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
 ]
 
 const TYPE_TAG_COLOR: Record<TaskType, string> = {
-  knowledge: 'green',
+  knowledge: 'blue',
   practice: 'cyan',
   creation: 'purple',
 }
@@ -128,7 +128,10 @@ export default function Design() {
                   <span className="ab-card-title">{task.title}</span>
                   <span>
                     <Tag color={TYPE_TAG_COLOR[task.type]}>{TASK_TYPE_META[task.type].label}</Tag>
-                    <Tag color={task.status === 'published' ? 'green' : 'default'}>
+                    <span className={task.required ? 'ab-tag-required' : 'ab-tag-optional'}>
+                      {task.required ? '必做' : '选做'}
+                    </span>
+                    <Tag color={task.status === 'published' ? 'blue' : 'default'}>
                       {TASK_STATUS_META[task.status].label}
                     </Tag>
                   </span>

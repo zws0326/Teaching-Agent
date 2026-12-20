@@ -101,6 +101,8 @@ export interface LessonGrade {
   id: string
   lessonId: string
   taskId: string
+  /** 历史记录可覆盖展示任务名 */
+  title?: string
   type: TaskType
   score: number | null
   comment: string
@@ -113,6 +115,7 @@ export const LESSON_GRADES: LessonGrade[] = [
     id: 'g1',
     lessonId: 'l1',
     taskId: 't1',
+    title: '大语言模型的由来 · 随堂练习',
     type: 'practice',
     score: 86,
     comment: '代码小题运行通过，注释可再补充。',

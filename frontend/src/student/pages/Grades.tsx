@@ -69,7 +69,8 @@ export default function Grades() {
     {
       title: '任务',
       dataIndex: 'taskId',
-      render: (id: string) => INITIAL_TASKS.find((t) => t.id === id)?.title ?? '—',
+      render: (id: string, row: LessonGrade) =>
+        row.title ?? INITIAL_TASKS.find((t) => t.id === id)?.title ?? '—',
     },
     {
       title: '类型',

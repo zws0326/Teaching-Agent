@@ -11,5 +11,5 @@
       "lucide-react": ["../../frontend/node_modules/lucide-react"]
     }
   },
-  "include": ["*.ts","*.tsx","../../frontend/src/console-entry.tsx","../../frontend/src/console/**/*.tsx","../../frontend/node_modules/vite/client.d.ts"]
+  "include": ["*.ts","*.tsx","../../frontend/src/console-entry.tsx","../../frontend/src/console/**/*.tsx","../../frontend/src/student-entry.tsx","../../frontend/src/student/**/*.tsx","../../frontend/node_modules/vite/client.d.ts"]
 }

@@ -1,0 +1,54 @@
+/* 学生端补充样式，复用 console.css 的令牌与基础组件类 */
+
+.ab-course-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--ab-text-muted);
+}
+
+.ab-course-meta b {
+  color: var(--ab-text-faint);
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+.ab-grade-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ab-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.ab-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 2px 18px;
+}
+
+.ab-profile-head .ab-avatar {
+  width: 52px;
+  height: 52px;
+  font-size: 19px;
+}
+
+.ab-profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ab-text);
+}
+
+.ab-profile-sub {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ab-text-faint);
+}

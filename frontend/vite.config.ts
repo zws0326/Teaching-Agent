@@ -130,7 +130,10 @@ return {
       }
     },
   }],
-  build:{target:'es2022',copyPublicDir:false},
+  build:{target:'es2022',copyPublicDir:false,rollupOptions:{input:{
+    main:fileURLToPath(new URL('./index.html',import.meta.url)),
+    console:fileURLToPath(new URL('./console.html',import.meta.url)),
+  }}},
   server:{host:'127.0.0.1',port:fixtures?5174:5173,strictPort:true,proxy},
   preview:{host:'127.0.0.1',port:4173,strictPort:true,proxy},
 }})

@@ -10,6 +10,7 @@
     "@fontsource-variable/newsreader": "^5.2.6",
     "@fontsource/kalam": "5.3.1",
     "@fontsource/long-cang": "5.3.1",
+    "antd": "^6.7.4",
     "hanzi-writer-data": "2.0.1",
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",

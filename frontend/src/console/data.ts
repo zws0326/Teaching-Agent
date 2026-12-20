@@ -94,7 +94,7 @@ export const REPORT_CARDS: ReportCard[] = [
     id: 'rp1',
     title: 'RAG 知识库智能体',
     courseTitle: '数字经济与智能体实训',
-    lesson: '第 6 课',
+    lesson: '第 3 课',
     version: 'V1',
     tag: '待学习',
     steps: [

@@ -82,7 +82,7 @@ export const GRADES: GradeRow[] = [
 ]
 
 export const QUOTA_RECORDS: QuotaRecord[] = [
-  { id: 'q1', studentId: 's1', taskTitle: '知识库检索代码小题', kind: '课堂', usedToken: 320, balanceToken: 1680, time: '2026-12-20 09:12' },
+  { id: 'q1', studentId: 's1', taskTitle: '知识库检索代码小题', kind: '课堂', usedToken: 320, balanceToken: 1089, time: '2026-12-20 09:12' },
   { id: 'q2', studentId: 's2', taskTitle: '知识库检索代码小题', kind: '课堂', usedToken: 410, balanceToken: 1590, time: '2026-12-20 09:48' },
   { id: 'q3', studentId: null, taskTitle: '提示词与上下文课件备课', kind: '备课', usedToken: 1260, balanceToken: 3740, time: '2026-12-19 16:30' },
   { id: 'q4', studentId: 's3', taskTitle: '提示词与上下文 · 随堂学习', kind: '课堂', usedToken: 286, balanceToken: 1714, time: '2026-12-19 21:03' },

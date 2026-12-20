@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Select, Table, Tag } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
+import { BookMarked, CheckCircle2, Clock3, Medal } from 'lucide-react'
 import { COURSES, INITIAL_TASKS, LESSONS } from '../../console/data'
 import type { LessonGrade } from '../student-data'
 import { LESSON_GRADES } from '../student-data'
@@ -50,10 +51,10 @@ export default function Grades() {
   const pending = LESSON_GRADES.filter((g) => g.score === null).length
 
   const summary = [
-    { label: '平均成绩', value: average === null ? '—' : String(average) },
-    { label: '已批阅', value: String(reviewed.length) },
-    { label: '待批阅 / 进行中', value: String(pending) },
-    { label: '已选课程', value: String(COURSES.length) },
+    { label: '平均成绩', value: average === null ? '—' : String(average), icon: Medal },
+    { label: '已批阅', value: String(reviewed.length), icon: CheckCircle2 },
+    { label: '待批阅 / 进行中', value: String(pending), icon: Clock3 },
+    { label: '在读课程', value: String(COURSES.length), icon: BookMarked },
   ]
 
   const columns: ColumnsType<LessonGrade> = [
@@ -118,6 +119,7 @@ export default function Grades() {
       <div className="ab-grade-summary">
         {summary.map((item) => (
           <div key={item.label} className="ab-stat-card">
+            <span className="ab-stat-icon"><item.icon size={20} /></span>
             <div>
               <div className="ab-stat-value">{item.value}</div>
               <div className="ab-stat-label">{item.label}</div>

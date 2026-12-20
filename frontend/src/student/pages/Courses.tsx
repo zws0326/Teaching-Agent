@@ -13,7 +13,7 @@ export default function Courses() {
     : null
 
   const stats = [
-    { key: 'courses', label: '已选课程', value: String(MY_COURSES.length), icon: BookMarked },
+    { key: 'courses', label: '在读课程', value: String(MY_COURSES.length), icon: BookMarked },
     {
       key: 'doing',
       label: '待完成任务',
@@ -67,6 +67,9 @@ export default function Courses() {
                 <span><b>任务</b>{courseTasks.length} 项</span>
                 <span><b>已提交</b>{submitted} 项</span>
               </div>
+              {courseTasks.length === 0 && (
+                <p className="ab-card-desc">暂无新任务，等待教师发布。</p>
+              )}
               <div className="ab-progress">
                 <div className="ab-progress-track">
                   <div className="ab-progress-bar" style={{ width: `${enrolled.progress}%` }} />
@@ -74,8 +77,11 @@ export default function Courses() {
                 <span className="ab-progress-value">{enrolled.progress}%</span>
               </div>
               <div className="ab-card-actions">
-                <Button type="primary" onClick={() => message.info('演示数据：进入课程学习')}>
-                  进入课程 <ArrowUpRight size={15} />
+                <Button
+                  type={enrolled.status === 'active' ? 'primary' : 'default'}
+                  onClick={() => message.info('演示数据：进入课程学习')}
+                >
+                  {enrolled.status === 'active' ? '进入课程' : '查看课程'} <ArrowUpRight size={15} />
                 </Button>
               </div>
             </div>

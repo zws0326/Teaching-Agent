@@ -99,7 +99,8 @@ export const MY_SUBMISSIONS: MySubmission[] = [
 
 export interface LessonGrade {
   id: string
-  lessonId: string
+  /** 应用创作任务不绑定课节，历史综合创作成绩可为 null */
+  lessonId: string | null
   taskId: string
   /** 历史记录可覆盖展示任务名 */
   title?: string
@@ -144,7 +145,7 @@ export const LESSON_GRADES: LessonGrade[] = [
   },
   {
     id: 'g4',
-    lessonId: 'l3',
+    lessonId: null,
     taskId: 't4',
     type: 'creation',
     score: null,

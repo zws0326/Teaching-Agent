@@ -21,8 +21,13 @@ const TYPE_TAG_COLOR: Record<TaskType, string> = {
   creation: 'purple',
 }
 
-function lessonOf(lessonId: string) {
+function lessonOf(lessonId: string | null) {
   return LESSONS.find((l) => l.id === lessonId)
+}
+
+function gradeCourseId(row: LessonGrade) {
+  if (row.lessonId) return lessonOf(row.lessonId)?.courseId
+  return INITIAL_TASKS.find((task) => task.id === row.taskId)?.courseId
 }
 
 export default function Grades() {
@@ -38,7 +43,7 @@ export default function Grades() {
     () =>
       LESSON_GRADES.filter(
         (row) =>
-          (courseId === 'all' || lessonOf(row.lessonId)?.courseId === courseId) &&
+          (courseId === 'all' || gradeCourseId(row) === courseId) &&
           (lessonId === 'all' || row.lessonId === lessonId),
       ),
     [courseId, lessonId],
@@ -61,9 +66,10 @@ export default function Grades() {
     {
       title: '课节',
       dataIndex: 'lessonId',
-      render: (id: string) => {
+      render: (id: string | null, row: LessonGrade) => {
+        if (!TASK_TYPE_META[row.type].lessonBound || !id) return '不按课节标明'
         const lesson = lessonOf(id)
-        return lesson ? `第 ${lesson.index} 课 · ${lesson.title}` : '—'
+        return lesson ? `第 ${lesson.index} 课 · ${lesson.title}` : '不按课节标明'
       },
     },
     {

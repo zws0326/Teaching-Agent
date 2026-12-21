@@ -210,7 +210,6 @@ export default function TaskModal({ open, initial, onCancel, onSubmit }: TaskMod
                 : '例如：达标分数、可作答次数、是否允许求助 AI 助教等'
             }
             maxLength={400}
-            showCount
           />
         </Form.Item>
 

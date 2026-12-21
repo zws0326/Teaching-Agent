@@ -153,6 +153,10 @@ export default function Grades() {
         />
       </div>
 
+      <div className="ab-quota-note ab-grade-boundary">
+        这里展示各课节单次任务得分与评语；课程综合成绩由课后成绩模块按知识 20%、练习 30%、创作 50% 汇总后发布。
+      </div>
+
       <div className="ab-card ab-table-card">
         <Table<LessonGrade>
           rowKey="id"

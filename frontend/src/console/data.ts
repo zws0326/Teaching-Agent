@@ -28,7 +28,15 @@ export const LESSONS: Lesson[] = [
   { id: 'l4', courseId: 'c2', index: 1, title: 'AI 与计算思维' },
 ]
 
-export const MATERIAL_POOL = ['课件 PPT', '讲解视频', '阅读文档', '数据集素材', '代码示例']
+export const MATERIAL_POOL = [
+  '课件 PPT',
+  '讲解视频',
+  '阅读文档',
+  '数据集素材',
+  '代码示例',
+  '创作任务书',
+  '报告模板',
+]
 
 export const STUDENTS: Student[] = [
   { id: 's1', name: '李明', studentNo: '20230101' },
@@ -59,6 +67,30 @@ export const RESOURCES: ResourceItem[] = [
   { id: 'r4', title: '知识库检索代码示例', kind: '文档', courseId: 'c1', lessonId: 'l3', updatedAt: '2026-12-18 15:12', size: '320 KB' },
   { id: 'r5', title: 'AI 与计算思维 · 阅读文档', kind: '文档', courseId: 'c2', lessonId: 'l4', updatedAt: '2026-12-17 09:30', size: '960 KB' },
   { id: 'r6', title: '通识基础导学视频', kind: '视频', courseId: 'c2', lessonId: 'l4', updatedAt: '2026-12-16 20:11', size: '54.0 MB' },
+  {
+    id: 'r7',
+    title: '注意力机制交互演示.html',
+    kind: '互动网页',
+    courseId: 'c1',
+    lessonId: 'l2',
+    updatedAt: '2026-12-20 10:12',
+    size: '1.1 MB',
+    knowledgePoint: '上下文窗口与注意力权重',
+    source: 'ai',
+    initialConfig: '预设示例：“猫追老鼠”句中的指代关系；可切换注意力头并查看权重连线。',
+  },
+  {
+    id: 'r8',
+    title: 'Token 用量模拟计算器',
+    kind: '交互组件',
+    courseId: 'c1',
+    lessonId: 'l3',
+    updatedAt: '2026-12-20 09:40',
+    size: '组件 v1.2',
+    knowledgePoint: '模型调用与额度计量',
+    source: 'market',
+    initialConfig: '初始课堂额度 2,000 Token；示例问答输入 180 / 输出 140 Token，支持教师预设单价与班级人数。',
+  },
 ]
 
 export const SUBMISSIONS: Submission[] = [
@@ -87,6 +119,7 @@ export const QUOTA_RECORDS: QuotaRecord[] = [
   { id: 'q3', studentId: null, taskTitle: '提示词与上下文课件备课', kind: '备课', usedToken: 1260, balanceToken: 3740, time: '2026-12-19 16:30' },
   { id: 'q4', studentId: 's3', taskTitle: '提示词与上下文 · 随堂学习', kind: '课堂', usedToken: 286, balanceToken: 1714, time: '2026-12-19 21:03' },
   { id: 'q5', studentId: 's6', taskTitle: '自选主题智能体小项目', kind: '课堂', usedToken: 530, balanceToken: 1470, time: '2026-12-19 17:55' },
+  { id: 'q6', studentId: 's1', taskTitle: '自由探索 · 智能体创意问答', kind: '自由探索', usedToken: 120, balanceToken: 380, time: '2026-12-20 12:05' },
 ]
 
 export const REPORT_CARDS: ReportCard[] = [
@@ -132,6 +165,8 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     description: '阅读提示词与上下文课件，完成 AI 随堂出题，答题通过后进入下一学习节点。',
     materials: ['课件 PPT', '讲解视频'],
     required: true,
+    evaluation: '随堂检测需达到 80 分；可多次作答，以最后一次成绩为准。作答时可向 AI 助教提问，但需自行完成答案。',
+    tokenQuota: 500,
     status: 'published',
     updatedAt: '2026-12-19 18:20',
   },
@@ -146,6 +181,8 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     description: '在 Jupyter 环境完成知识库检索代码小题，提交可运行的代码与结果截图。',
     materials: ['代码示例'],
     required: true,
+    evaluation: '代码需可从头运行，检索结果正确，并保留运行输出截图；鼓励先独立调试，再向 AI 助教提问。模型调用用量仅作额度核对，不作为评分依据。',
+    tokenQuota: 800,
     status: 'published',
     updatedAt: '2026-12-19 17:42',
   },
@@ -172,8 +209,16 @@ export const INITIAL_TASKS: AssignmentTask[] = [
     classId: 'cl1',
     deadline: '2026-12-30 23:59',
     description: '围绕自选主题完成一个智能体小项目：先提交方案设计，再实现作品，最后提交教师评价。',
-    materials: ['阅读文档'],
+    materials: ['创作任务书', '报告模板'],
     required: true,
+    evaluation:
+      '按任务书要求提交可演示作品与项目报告；报告中引用的实验结果需可追溯到当次运行的代码与参数。评价维度与课后 AI 初评一致：功能实现 45 分、证据引用 35 分、迭代改进 20 分，教师结合历次版本复核。',
+    rubric: [
+      { id: 'rb1', label: '功能实现', weight: 45 },
+      { id: 'rb2', label: '证据引用', weight: 35 },
+      { id: 'rb3', label: '迭代改进', weight: 20 },
+    ],
+    tokenQuota: 2000,
     status: 'published',
     updatedAt: '2026-12-18 20:11',
   },

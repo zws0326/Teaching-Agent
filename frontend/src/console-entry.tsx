@@ -9,9 +9,9 @@ createRoot(document.getElementById('root')!).render(
     locale={zhCN}
     theme={{
       token: {
-        colorPrimary: '#143956',
-        colorLink: '#245980',
-        colorText: '#182F40',
+        colorPrimary: '#234AAB',
+        colorLink: '#2F56C2',
+        colorText: '#152342',
         borderRadius: 10,
         fontFamily: '"Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif',
       },

@@ -7,6 +7,7 @@ import { MY_QUOTA, QUOTA_SUMMARY } from '../student-data'
 const KIND_TAG: Record<QuotaKind, { color: string }> = {
   备课: { color: 'purple' },
   课堂: { color: 'blue' },
+  自由探索: { color: 'green' },
 }
 
 function StatCard({ icon: Icon, label, value, suffix }: { icon: typeof Coins; label: string; value: string; suffix?: string }) {
@@ -64,7 +65,7 @@ export default function Quota() {
       </div>
 
       <div className="ab-quota-note">
-        额度按本次调用 AI 助教实际消耗的 Token 数量扣减；课堂额度不足时可向教师申请追加，由教师报学院调配。模型用量不作为成绩依据；授权到期时，未用额度直接退回学院。
+        课堂必做额度与学院资助的自由探索额度分开核算，自由探索不占用课堂额度；额度按实际调用扣减，重试不重复扣费。课堂额度不足时可向教师申请追加，模型用量不作为成绩依据；授权到期后未用额度按规则退回。
       </div>
     </section>
   )

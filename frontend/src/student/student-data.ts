@@ -184,6 +184,15 @@ export const MY_QUOTA: QuotaRecord[] = [
     balanceToken: 1089,
     time: '2026-12-20 09:12',
   },
+  {
+    id: 'mq4',
+    studentId: ME.id,
+    taskTitle: '自由探索 · 智能体创意问答',
+    kind: '自由探索',
+    usedToken: 120,
+    balanceToken: 380,
+    time: '2026-12-20 12:05',
+  },
 ]
 
 export const QUOTA_SUMMARY = {

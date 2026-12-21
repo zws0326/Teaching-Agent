@@ -135,7 +135,13 @@ export default function StudentConsole() {
               <span className="ab-topbar-action-dot" />
             </span>
             <span className="ab-sample"><span className="ab-sample-dot" />示例数据</span>
-            <Segmented options={['教师', '学生']} value="学生" />
+            <Segmented
+              options={['教师', '学生']}
+              value="学生"
+              onChange={(value) => {
+                if (value === '教师') window.location.href = './console.html'
+              }}
+            />
             <div className="ab-avatar-wrap">
               <span className="ab-avatar">李</span>
               <div>

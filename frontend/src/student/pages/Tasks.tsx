@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { App, Button, Segmented, Select, Tag } from 'antd'
-import type { TaskType } from '../../console/types'
+import { App, Button, Drawer, Segmented, Select, Tag } from 'antd'
+import { ClipboardList } from 'lucide-react'
+import type { AssignmentTask, TaskType } from '../../console/types'
 import { TASK_TYPE_META } from '../../console/types'
 import { courseTitle, lessonLabel } from '../../console/helpers'
 import type { MyTask, TaskState } from '../student-data'
@@ -47,6 +48,7 @@ export default function Tasks() {
   const { message } = App.useApp()
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
   const [stateFilter, setStateFilter] = useState<StateFilter>('all')
+  const [detailTask, setDetailTask] = useState<AssignmentTask | null>(null)
 
   const visible = useMemo(
     () =>
@@ -101,6 +103,9 @@ export default function Tasks() {
                   <span><b>课程</b>{courseTitle(task.courseId)}</span>
                   <span><b>课节</b>{TASK_TYPE_META[task.type].lessonBound ? lessonLabel(task.lessonId) : '不按课节标明'}</span>
                   <span><b>截止时间</b>{task.deadline ?? '未设置'}</span>
+                  {typeof task.tokenQuota === 'number' && task.tokenQuota > 0 && (
+                    <span><b>课堂额度</b>{task.tokenQuota.toLocaleString()} Token/人</span>
+                  )}
                 </div>
 
                 {task.description && <p className="ab-card-desc">{task.description}</p>}
@@ -123,6 +128,9 @@ export default function Tasks() {
                 )}
 
                 <div className="ab-card-actions">
+                  <Button icon={<ClipboardList size={15} />} onClick={() => setDetailTask(task)}>
+                    任务要求
+                  </Button>
                   <Button
                     type={action.type}
                     onClick={() => message.info(`演示数据：${action.label}「${task.title}」`)}
@@ -135,6 +143,96 @@ export default function Tasks() {
           })}
         </div>
       )}
+
+      <Drawer
+        title="任务要求"
+        width={460}
+        open={detailTask !== null}
+        onClose={() => setDetailTask(null)}
+        footer={
+          <Button type="primary" block onClick={() => setDetailTask(null)}>
+            我知道了
+          </Button>
+        }
+      >
+        {detailTask && (
+          <div className="ab-detail">
+            <div className="ab-detail-head">
+              <span className="ab-card-title">{detailTask.title}</span>
+              <span>
+                <Tag color={TYPE_TAG_COLOR[detailTask.type]}>
+                  {TASK_TYPE_META[detailTask.type].label}
+                </Tag>
+                <span className={detailTask.required ? 'ab-tag-required' : 'ab-tag-optional'}>
+                  {detailTask.required ? '必做' : '选做'}
+                </span>
+              </span>
+            </div>
+
+            <div className="ab-detail-grid">
+              <div><b>课程</b>{courseTitle(detailTask.courseId)}</div>
+              <div>
+                <b>课节</b>
+                {TASK_TYPE_META[detailTask.type].lessonBound
+                  ? lessonLabel(detailTask.lessonId)
+                  : '不按课节标明'}
+              </div>
+              <div><b>截止时间</b>{detailTask.deadline ?? '未设置'}</div>
+              {typeof detailTask.tokenQuota === 'number' && detailTask.tokenQuota > 0 && (
+                <div><b>课堂额度</b>{detailTask.tokenQuota.toLocaleString()} Token/人</div>
+              )}
+            </div>
+
+            {detailTask.description && (
+              <div className="ab-detail-block">
+                <div className="ab-detail-label">任务说明</div>
+                <p>{detailTask.description}</p>
+              </div>
+            )}
+
+            {detailTask.materials.length > 0 && (
+              <div className="ab-detail-block">
+                <div className="ab-detail-label">配套资料</div>
+                <div className="ab-materials">
+                  {detailTask.materials.map((material) => (
+                    <span key={material} className="ab-material">{material}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {detailTask.evaluation && (
+              <div className="ab-detail-block">
+                <div className="ab-detail-label">评价要求</div>
+                <p>{detailTask.evaluation}</p>
+              </div>
+            )}
+
+            {detailTask.rubric && detailTask.rubric.length > 0 && (
+              <div className="ab-detail-block">
+                <div className="ab-detail-label">作品评价量表</div>
+                <div className="ab-rubric-list">
+                  {detailTask.rubric.map((item) => (
+                    <div key={item.id} className="ab-rubric-item">
+                      <div className="ab-rubric-item-top">
+                        <span>{item.label}</span>
+                        <b>{item.weight}%</b>
+                      </div>
+                      <div className="ab-rubric-track">
+                        <div className="ab-rubric-bar" style={{ width: `${item.weight}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="ab-quota-note">
+              额度仅用于 AI 助教调用计量与课堂资源分配，模型用量不作为课程成绩依据；额度不足时可向教师申请追加。
+            </div>
+          </div>
+        )}
+      </Drawer>
     </section>
   )
 }

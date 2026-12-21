@@ -18,6 +18,14 @@ export interface Lesson {
   title: string
 }
 
+/** 作品评价量表维度（应用创作等综合任务使用） */
+export interface RubricDimension {
+  id: string
+  label: string
+  /** 权重，单位 %，同一任务各维度合计建议为 100 */
+  weight: number
+}
+
 export interface AssignmentTask {
   id: string
   type: TaskType
@@ -31,6 +39,12 @@ export interface AssignmentTask {
   materials: string[]
   /** 必做任务 / 选做任务 */
   required: boolean
+  /** 评价要求：教师发布时填写的评分口径与提交要求 */
+  evaluation?: string
+  /** 作品评价量表，主要用于应用创作任务 */
+  rubric?: RubricDimension[]
+  /** 本任务分配给每名学生的课堂模型额度上限（Token，演示字段，后续接额度服务） */
+  tokenQuota?: number | null
   status: TaskStatus
   updatedAt: string
 }
@@ -53,7 +67,9 @@ export interface Student {
   studentNo: string
 }
 
-export type ResourceKind = '课件' | '视频' | '文档'
+export type ResourceKind = '课件' | '视频' | '文档' | '互动网页' | '交互组件'
+
+export type ResourceSource = 'import' | 'ai' | 'market' | 'builtin'
 
 export interface ResourceItem {
   id: string
@@ -63,6 +79,12 @@ export interface ResourceItem {
   lessonId: string | null
   updatedAt: string
   size: string
+  /** 更细的知识点名称；缺省时以归属课节作为知识节点 */
+  knowledgePoint?: string
+  /** 互动组件/网页的初始条件或预设参数 */
+  initialConfig?: string
+  /** 来源：本地上传、备课智能体生成、课程市场或内置 */
+  source?: ResourceSource
 }
 
 export type SubmissionStatus = 'pending' | 'reviewed'
@@ -87,7 +109,7 @@ export interface GradeRow {
   average: number | null
 }
 
-export type QuotaKind = '备课' | '课堂'
+export type QuotaKind = '备课' | '课堂' | '自由探索'
 
 export interface QuotaRecord {
   id: string

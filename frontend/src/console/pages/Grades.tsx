@@ -51,6 +51,10 @@ export default function Grades() {
         </Button>
       </div>
 
+      <div className="ab-quota-note ab-grade-boundary">
+        综合成绩按知识学习 20%、练习尝试 30%、应用创作 50% 汇总，由课后成绩反馈模块结合作品版本与教师复核发布；本页为课前任务得分的演示汇总。
+      </div>
+
       <div className="ab-card ab-table-card">
         <Table<GradeRow>
           rowKey="studentId"

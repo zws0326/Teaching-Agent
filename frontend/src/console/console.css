@@ -10,31 +10,32 @@ body {
 }
 
 :root {
-  /* 藏青 + 青蓝品牌色系 */
-  --ab-navy: #143956;
-  --ab-navy-900: #182f40;
-  --ab-blue: #245980;
-  --ab-teal: #106c6a;
-  --ab-teal-50: #eef7f5;
-  --ab-blue-100: #e9f1f8;
-  --ab-blue-50: #f0f5fa;
+  /* 与主应用一致的靛蓝品牌色系（#234aab / #173c9a），暖橙作点缀 */
+  --ab-navy: #234aab;
+  --ab-navy-900: #152342;
+  --ab-blue: #2f56c2;
+  --ab-teal: #3d5fc0;
+  --ab-teal-50: #eef2ff;
+  --ab-blue-100: #e3eafd;
+  --ab-blue-50: #eef2ff;
+  --ab-accent: #e45c36;
 
   /* 中性面与线条 */
-  --ab-canvas: #f4f6f9;
+  --ab-canvas: #f5f7fb;
   --ab-sidebar-bg: #ffffff;
-  --ab-page-bg: #f4f6f9;
+  --ab-page-bg: #f5f7fb;
   --ab-card: #ffffff;
-  --ab-text: #182f40;
-  --ab-text-muted: #455f70;
-  --ab-text-faint: #6b8090;
-  --ab-rule: #e6edf3;
-  --ab-card-border: #e6edf3;
-  --ab-line: #eef2f6;
+  --ab-text: #152342;
+  --ab-text-muted: #46506b;
+  --ab-text-faint: #6b7590;
+  --ab-rule: #e6eaf2;
+  --ab-card-border: #e6eaf2;
+  --ab-line: #eef1f7;
   --ab-amber: #d99a2b;
 
   --ab-radius: 12px;
-  --ab-shadow: 0 1px 3px rgba(20, 57, 86, 0.06);
-  --ab-shadow-hover: 0 6px 18px rgba(20, 57, 86, 0.1);
+  --ab-shadow: 0 1px 3px rgba(23, 60, 154, 0.06);
+  --ab-shadow-hover: 0 6px 18px rgba(23, 60, 154, 0.12);
 }
 
 .ai-box {
@@ -74,14 +75,14 @@ body {
   display: grid;
   place-items: center;
   flex: none;
-  box-shadow: 0 4px 10px rgba(20, 57, 86, 0.22);
+  box-shadow: 0 4px 10px rgba(23, 60, 154, 0.24);
 }
 
 .ab-brand-sparkle {
   position: absolute;
   top: -3px;
   right: -3px;
-  color: #f4d98a;
+  color: var(--ab-accent);
 }
 
 .ab-brand-name {
@@ -776,4 +777,321 @@ body {
   font-size: 12px;
   color: var(--ab-text-faint);
   line-height: 1.7;
+}
+
+/* ---------- 评价要求 / 量表 / 课堂额度 ---------- */
+.ab-task-modal .ant-modal-body {
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.ab-form-section {
+  margin: 4px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ab-line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ab-navy-900);
+}
+
+.ab-rubric-editor {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--ab-rule);
+  border-radius: 10px;
+  background: var(--ab-canvas, #f7f9fd);
+}
+
+.ab-rubric-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ab-rubric-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ab-rubric-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ab-rubric-sum {
+  font-size: 12px;
+}
+
+.ab-rubric-sum.is-ok {
+  color: #1f8a55;
+}
+
+.ab-rubric-sum.is-warn {
+  color: #c27a12;
+}
+
+.ab-card-eval {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--ab-blue-50);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ab-text-muted);
+}
+
+.ab-card-eval-label {
+  flex: none;
+  font-weight: 700;
+  color: var(--ab-navy);
+}
+
+.ab-card-eval-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ab-rubric-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ab-rubric-chips-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ab-text-faint);
+}
+
+.ab-rubric-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f3efff;
+  color: #6b46c1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ab-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ab-detail-head .ab-card-title {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ab-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--ab-rule);
+  border-radius: 10px;
+  background: var(--ab-canvas, #f7f9fd);
+  font-size: 13px;
+  color: var(--ab-text);
+}
+
+.ab-detail-grid b {
+  margin-right: 8px;
+  color: var(--ab-text-faint);
+  font-weight: 600;
+}
+
+.ab-detail-block {
+  margin-top: 18px;
+}
+
+.ab-detail-label {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ab-navy-900);
+}
+
+.ab-detail-block p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ab-text-muted);
+}
+
+.ab-rubric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ab-rubric-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--ab-text);
+}
+
+.ab-rubric-item-top b {
+  color: var(--ab-navy);
+}
+
+.ab-rubric-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ab-rule);
+  overflow: hidden;
+}
+
+.ab-rubric-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ab-navy), var(--ab-blue));
+}
+
+/* ---------- 资源编排 ---------- */
+.ab-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ab-resource-source {
+  margin-left: 8px;
+}
+
+.ab-resource-config {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--ab-blue-100);
+  border-radius: 0 8px 8px 0;
+  background: var(--ab-blue-50);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ab-text-muted);
+}
+
+.ab-component-preview p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ab-text-muted);
+}
+
+/* ---------- 课程市场 ---------- */
+.ab-grade-boundary {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--ab-rule);
+  border-radius: 10px;
+  background: var(--ab-blue-50);
+}
+
+.ab-market-boundary {
+  margin: 4px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--ab-rule);
+  border-radius: 10px;
+  background: var(--ab-blue-50);
+}
+
+.ab-market-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ab-market-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab-market-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ab-market-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--ab-blue-50);
+  color: var(--ab-navy);
+}
+
+.ab-market-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ab-text);
+}
+
+.ab-market-desc {
+  margin: 0;
+  min-height: 42px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ab-text-muted);
+}
+
+.ab-market-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ab-text-faint);
+}
+
+.ab-market-meta span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ab-market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ab-market-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--ab-text-faint);
+  background: var(--ab-canvas, #f7f9fd);
+  border-bottom: 1px solid var(--ab-rule);
+}
+
+.ab-market-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--ab-line);
+  color: var(--ab-text);
+}
+
+.ab-market-name-cell {
+  font-weight: 600;
 }

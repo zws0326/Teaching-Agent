@@ -15,11 +15,13 @@ import {
   Search,
   Settings,
   Sparkle,
+  Store,
   Users,
   Wallet,
 } from 'lucide-react'
 import Overview from './pages/Overview'
 import Resources from './pages/Resources'
+import Market from './pages/Market'
 import Design from './pages/Design'
 import Review from './pages/Review'
 import Feedback from './pages/Feedback'
@@ -30,7 +32,18 @@ import Quota from './pages/Quota'
 import Members from './pages/Members'
 import './console.css'
 
-type MenuKey = 'overview' | 'resources' | 'design' | 'members' | 'review' | 'feedback' | 'grades' | 'quota' | 'report' | 'settings'
+type MenuKey =
+  | 'overview'
+  | 'resources'
+  | 'market'
+  | 'design'
+  | 'members'
+  | 'review'
+  | 'feedback'
+  | 'grades'
+  | 'quota'
+  | 'report'
+  | 'settings'
 
 interface MenuItem {
   key: MenuKey
@@ -49,6 +62,7 @@ const MENU_GROUPS: MenuGroup[] = [
     items: [
       { key: 'overview', label: '课堂概览', icon: LayoutGrid },
       { key: 'resources', label: '教学资源', icon: ChartColumn },
+      { key: 'market', label: '课程市场', icon: Store },
       { key: 'design', label: '教学设计', icon: PencilLine },
       { key: 'members', label: '班级成员', icon: Users },
     ],
@@ -68,6 +82,7 @@ const MENU_GROUPS: MenuGroup[] = [
 const PAGES: Record<MenuKey, ComponentType> = {
   overview: Overview,
   resources: Resources,
+  market: Market,
   design: Design,
   members: Members,
   review: Review,
@@ -144,7 +159,13 @@ export default function Console() {
               <span className="ab-topbar-action-dot" />
             </span>
             <span className="ab-sample"><span className="ab-sample-dot" />示例数据</span>
-            <Segmented options={['教师', '学生']} value="教师" />
+            <Segmented
+              options={['教师', '学生']}
+              value="教师"
+              onChange={(value) => {
+                if (value === '学生') window.location.href = './student.html'
+              }}
+            />
             <div className="ab-avatar-wrap">
               <span className="ab-avatar">陈</span>
               <div>

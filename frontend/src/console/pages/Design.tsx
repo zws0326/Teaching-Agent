@@ -145,9 +145,30 @@ export default function Design() {
                   </span>
                   <span><b>班级</b>{classTitle(task.classId)}</span>
                   <span><b>截止时间</b>{task.deadline ?? '未设置'}</span>
+                  {typeof task.tokenQuota === 'number' && task.tokenQuota > 0 && (
+                    <span><b>课堂额度</b>{task.tokenQuota.toLocaleString()} Token/人</span>
+                  )}
                 </div>
 
                 {task.description && <p className="ab-card-desc">{task.description}</p>}
+
+                {task.evaluation && (
+                  <div className="ab-card-eval">
+                    <span className="ab-card-eval-label">评价要求</span>
+                    <span className="ab-card-eval-text">{task.evaluation}</span>
+                  </div>
+                )}
+
+                {task.rubric && task.rubric.length > 0 && (
+                  <div className="ab-rubric-chips">
+                    <span className="ab-rubric-chips-label">评价量表</span>
+                    {task.rubric.map((item) => (
+                      <span key={item.id} className="ab-rubric-chip">
+                        {item.label} {item.weight}%
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 {task.materials.length > 0 && (
                   <div className="ab-materials">
